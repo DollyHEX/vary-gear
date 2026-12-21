@@ -1,0 +1,113 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+/* 見た目の札（CSS変数）。色・角丸・影・すきま・文字の大きさは、ここだけで決める。
+   見た目の担当の方へ：この札の値を変えれば、画面ぜんぶが変わります。 */
+
+:root {
+  /* 色の芯：リラキューパープル */
+  --vg-color-primary: #ae96d4;
+  --vg-color-primary-strong: #7e62ad;
+  --vg-color-primary-soft: #ece4f7;
+  --vg-color-accent: #f3b6cf;
+  --vg-color-accent-soft: #fbe7ef;
+  --vg-color-gold: #c8a96a;
+
+  --vg-color-bg: #f8f5fc;
+  --vg-color-surface: #ffffff;
+  --vg-color-surface-2: #f3eef9;
+  --vg-color-border: #ddd2ec;
+  --vg-color-text: #2f2540;
+  --vg-color-text-soft: #6b5f80;
+  --vg-color-on-primary: #ffffff;
+
+  --vg-color-ok: #2f8a5b;
+  --vg-color-warn: #a86a00;
+  --vg-color-error: #b3334d;
+  --vg-color-ok-soft: #e3f4ea;
+  --vg-color-warn-soft: #fdf0d8;
+  --vg-color-error-soft: #fbe3e8;
+
+  --vg-color-key: #ffffff;
+  --vg-color-key-edge: #d7cbe8;
+  --vg-color-key-text: #2f2540;
+  --vg-color-key-selected: #ae96d4;
+  --vg-color-key-pressed: #f3b6cf;
+  --vg-color-key-changed: #fff4d6;
+  --vg-color-key-warn: #fbe3e8;
+  --vg-color-key-lock: #ffd76a;
+
+  /* 文字 */
+  --vg-font-family: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Microsoft JhengHei", sans-serif;
+  --vg-font-size-xs: 12px;
+  --vg-font-size-sm: 14px;
+  --vg-font-size-md: 16px;
+  --vg-font-size-lg: 20px;
+  --vg-font-size-xl: 28px;
+  --vg-font-size-xxl: 36px;
+  --vg-line-height: 1.6;
+
+  /* すきま */
+  --vg-space-1: 4px;
+  --vg-space-2: 8px;
+  --vg-space-3: 12px;
+  --vg-space-4: 16px;
+  --vg-space-5: 24px;
+  --vg-space-6: 32px;
+  --vg-space-7: 48px;
+
+  /* 角丸・影 */
+  --vg-radius-sm: 6px;
+  --vg-radius-md: 12px;
+  --vg-radius-lg: 20px;
+  --vg-radius-pill: 999px;
+  --vg-shadow-sm: 0 1px 2px rgba(60, 40, 90, 0.08);
+  --vg-shadow-md: 0 4px 14px rgba(60, 40, 90, 0.12);
+  --vg-shadow-lg: 0 10px 30px rgba(60, 40, 90, 0.18);
+
+  /* キーボードの絵：1キーの大きさ */
+  --vg-key-unit: 64px;
+  --vg-key-gap: 6px;
+
+  /* 印刷（チートシート） */
+  --vg-sheet-text: #1f1a29;
+  --vg-sheet-border: #b9a9d3;
+  --vg-sheet-key-bg: #ffffff;
+  --vg-sheet-head: #7e62ad;
+  --vg-sheet-sub: #5d5370;
+  --vg-sheet-hold-bg: #fbe3ef;
+  --vg-sheet-badge-bg: #ae96d4;
+  --vg-sheet-badge-text: #ffffff;
+  --vg-sheet-head-bg: #f1eafb;
+  --vg-sheet-faint: #8a7fa0;
+  --vg-backdrop: rgba(20, 10, 40, 0.45);
+}
+
+/* 夜の色（ダークモード）の札 */
+:root[data-theme="dark"] {
+  --vg-color-primary: #b9a3dd;
+  --vg-color-primary-strong: #d3c3ef;
+  --vg-color-primary-soft: #3a2f4f;
+  --vg-color-accent: #e59bbd;
+  --vg-color-accent-soft: #4a2c3b;
+  --vg-color-gold: #d8bd84;
+
+  --vg-color-bg: #1b1626;
+  --vg-color-surface: #251e33;
+  --vg-color-surface-2: #2e253f;
+  --vg-color-border: #4a3d61;
+  --vg-color-text: #f1ebfa;
+  --vg-color-text-soft: #c1b5d6;
+  --vg-color-on-primary: #1b1626;
+
+  --vg-color-ok-soft: #1f3a2c;
+  --vg-color-warn-soft: #3d2f12;
+  --vg-color-error-soft: #45202a;
+  --vg-color-ok: #7fd3a6;
+  --vg-color-warn: #f0c060;
+  --vg-color-error: #f08ca0;
+
+  --vg-color-key: #342a47;
+  --vg-color-key-edge: #4f4168;
+  --vg-color-key-text: #f1ebfa;
+  --vg-color-key-changed: #4b4020;
+  --vg-color-key-warn: #4a2430;
+}

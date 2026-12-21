@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+# ふだん使いの子の .vil はここだけ。コミットしない
+test/fixtures/private/
+.vite/
+coverage/
+/scripts/hidbridge/hidbridge
+tsconfig.tsbuildinfo

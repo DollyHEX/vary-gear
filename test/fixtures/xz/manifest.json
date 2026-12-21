@@ -1,0 +1,30 @@
+{
+ "big-default": {
+  "sha256": "2ea5a763845e328c2e9af3db978e3e3ab65ae5bcc410f50b69d4b321b20b1c69",
+  "len": 1017521
+ },
+ "big-crc32": {
+  "sha256": "2ea5a763845e328c2e9af3db978e3e3ab65ae5bcc410f50b69d4b321b20b1c69",
+  "len": 1017521
+ },
+ "none-check": {
+  "sha256": "1f7b6c19d9ff6c561951c195634aa82864ae8955279fb628b031836887af6202",
+  "len": 1397
+ },
+ "mix-extreme": {
+  "sha256": "260f507ee268dda6f752f497ec50e98ba0d6c1f136cfcf4ebacb9506a904e30f",
+  "len": 1217521
+ },
+ "empty": {
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "len": 0
+ },
+ "tiny": {
+  "sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+  "len": 1
+ },
+ "lc0lp2": {
+  "sha256": "2ea5a763845e328c2e9af3db978e3e3ab65ae5bcc410f50b69d4b321b20b1c69",
+  "len": 1017521
+ }
+}
