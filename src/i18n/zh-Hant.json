@@ -81,7 +81,7 @@
     "osSwitched": "已互換 ⌘ 與 Ctrl。不相符的按鍵已加上標記。",
     "osMismatch": "在 Windows 上，「{{win}}」比較接近",
     "osMismatchMac": "在 Mac 上，「{{mac}}」比較接近",
-    "hostLayout": "連接對象的鍵盤排列",
+    "hostLayout": "電腦使用的鍵盤排列",
     "jis": "日文（JIS）",
     "us": "英文（US）",
     "selectKey": "請選擇按鍵",
@@ -213,7 +213,7 @@
     "shapeDiff": "按鍵或圖層的數量和目前的鍵盤不同。只放入了能放的部分。"
   },
   "lock": {
-    "title": "鍵盤的鎖",
+    "title": "鍵盤鎖",
     "locked": "已上鎖",
     "unlocked": "鎖已打開",
     "howto": "請同時長按亮起的按鍵。",
@@ -251,7 +251,7 @@
     "letterAnswer": "答案的格式",
     "accepted": "已放入 {{n}} 個按鍵",
     "acceptedDraft": "已在畫面上放入 {{n}} 個按鍵（還沒寫入裝置）",
-    "notSure": "試試看",
+    "notSure": "請試試看",
     "suggestions": "來自 AI 的建議（不會自動放入）",
     "stopped": "有無法讀取的部分",
     "resend": "複製要重新傳給 AI 的文字",
@@ -300,7 +300,8 @@
     "memoPlaceholder": "例如：筆、重做",
     "preview": "預覽",
     "returnAsk": "這個圖層沒有回程的按鍵。用「切換後停留」過來的話，會回不去。要放回程的按鍵嗎？",
-    "chooseIcon": "選擇圖示（小抄用）"
+    "chooseIcon": "選擇圖示（速查表用）",
+    "printHint": "如果列印畫面的方向是『直向』，請改成『橫向』。在 Chrome 裡可以用預覽確認。"
   },
   "icons": {
     "cat": {
@@ -334,7 +335,7 @@
     "KC_CAPSLOCK": "大寫鎖定",
     "KC_GRAVE": "半形/全形",
     "KC_RO": "ろ",
-    "KC_JYEN": "日圓",
+    "KC_JYEN": "¥（日圓）",
     "KC_KANA": "假名",
     "KC_HENK": "變換",
     "KC_MHEN": "無變換",
@@ -411,7 +412,7 @@
   "sc": {
     "undo": "復原",
     "redo": "重做",
-    "copy": "拷貝",
+    "copy": "複製",
     "paste": "貼上",
     "cut": "剪下",
     "save": "儲存",
@@ -453,14 +454,13 @@
     "title": "使用指南",
     "toc": "目錄",
     "preparing": "準備中",
-    "draftReview": "此翻譯尚未經過審閱",
     "bluetooth": "Bluetooth 按鍵"
   },
   "legal": {
     "draftBanner": "草稿（尚未經專業人士確認）"
   },
   "footer": {
-    "oss": "Vary Gear 是開放原始碼",
+    "oss": "Vary Gear 是開源軟體",
     "github": "在 GitHub 上查看",
     "love": "Made with love by Dolly HEX",
     "version": "Vary Gear {{version}}（{{date}}）",
@@ -473,7 +473,7 @@
     "cancel": "取消",
     "yes": "是",
     "no": "否",
-    "error": "沒有成功",
+    "error": "發生錯誤",
     "loading": "讀取中…"
   }
 }

@@ -50,7 +50,7 @@ export function Header() {
 }
 
 export function Footer() {
-  const lang = useLang()
+  useLang() // ことばが変わったら描きなおす
   return (
     <footer className="vg-footer">
       <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="vg-footer-oss">
@@ -59,7 +59,6 @@ export function Footer() {
       <span className="vg-footer-love">{t('footer.love')}</span>
       <span className="vg-footer-version">{t('footer.version', { version: APP_VERSION, date: APP_DATE })}</span>
       <span className="vg-footer-note">{t('footer.notOfficial')}</span>
-      {lang !== 'ja' && <span className="vg-footer-review">{t('guide.draftReview')}</span>}
     </footer>
   )
 }

@@ -10,7 +10,8 @@ import { MemoryKV, setStorage } from '../src/core/storage'
 import { meaningOf, isSafeMeaning } from '../src/core/keycodes/friendly'
 import { session } from '../src/ui/session'
 import { Top } from '../src/ui/screens/Top'
-import { Toasts } from '../src/ui/components/Chrome'
+import { Legal } from '../src/ui/screens/Docs'
+import { Toasts, Footer } from '../src/ui/components/Chrome'
 import { setLang } from '../src/i18n'
 
 const ROOT = resolve(__dirname, '..')
@@ -75,5 +76,38 @@ describe('画面のことば', () => {
     expect(container.querySelector('.vg-no-hid')).not.toBeNull()
     expect(container.querySelector<HTMLButtonElement>('.vg-start-button')!.disabled).toBe(true)
     expect(container.querySelector<HTMLButtonElement>('.vg-demo-link')!.disabled).toBe(false)
+  })
+})
+
+describe('VG002：印刷のひとこと・翻訳の札', () => {
+  const dict = (l: string) => JSON.parse(readFileSync(at(`src/i18n/${l}.json`), 'utf8'))
+  it('印刷のひとことが3つのことばにある', () => {
+    for (const l of ['ja', 'en', 'zh-Hant']) expect(dict(l).sheet.printHint, l).toBeTruthy()
+  })
+  it('@page は @media print の外（トップレベル）にもある', () => {
+    const css = readFileSync(at('src/styles/base.css'), 'utf8')
+    const outside = css.replace(/@media print\s*\{(?:[^{}]|\{[^{}]*\})*\}/g, '')
+    expect(outside).toMatch(/@page\s*\{\s*size:\s*A4 landscape/)
+  })
+  it('「この翻訳は見直し前です」の札は、どのことばにも出ない', () => {
+    for (const l of ['ja', 'en', 'zh-Hant'] as const) {
+      setLang(l)
+      const { container } = render(<Footer />)
+      expect(container.textContent).not.toMatch(/見直し前|not been reviewed|尚未經過審閱/)
+      cleanup()
+    }
+    for (const l of ['en', 'zh-Hant']) for (const c of ['01', '02', '03', '04']) {
+      expect(readFileSync(at(`src/content/guide/${l}/${c}.md`), 'utf8')).not.toMatch(/not been reviewed|尚未經過審閱/)
+    }
+  })
+  it('規約・プライバシーの「下書き（専門家の確認前）」の帯は残っている', () => {
+    for (const l of ['ja', 'en', 'zh-Hant'] as const) for (const kind of ['terms', 'privacy'] as const) {
+      setLang(l)
+      const { container } = render(<Legal kind={kind} />)
+      const banner = Object.values(dict(l)).map((o) => (o as Record<string, string>).draftBanner).find(Boolean)
+      expect(banner, l).toBeTruthy()
+      expect(container.textContent, `${l} ${kind}`).toContain(banner)
+      cleanup()
+    }
   })
 })

@@ -300,7 +300,8 @@
     "memoPlaceholder": "例：ペン、やり直し",
     "preview": "見本",
     "returnAsk": "このレイヤーには、もどるキーがありません。「切りかえて、そのまま」で来たら帰れなくなります。もどるキーを置きますか？",
-    "chooseIcon": "アイコンをえらぶ（チートシート用）"
+    "chooseIcon": "アイコンをえらぶ（チートシート用）",
+    "printHint": "印刷画面の向きが『縦』になっていたら『横』にしてね。Chrome だとプレビューで確かめられます"
   },
   "icons": {
     "cat": {
@@ -453,7 +454,6 @@
     "title": "使い方ガイド",
     "toc": "目次",
     "preparing": "準備中",
-    "draftReview": "この翻訳は見直し前です",
     "bluetooth": "Bluetooth のキー"
   },
   "legal": {

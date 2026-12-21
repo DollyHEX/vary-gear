@@ -291,6 +291,7 @@ export function Sheet() {
             <button type="button" className="vg-button vg-button--small" onClick={() => fileRef.current?.click()}>{t('sheet.import')}</button>
             <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) importMemo(f) }} />
           </div>
+          <p className="vg-print-hint vg-no-print">{t('sheet.printHint')}</p>
           {layers.length === 0 && <p className="vg-notice">{t('sheet.noLayer')}</p>}
         </div>
         {picked ? <MemoEditor s={s} slot={picked} /> : <div className="vg-panel"><p>{t('sheet.editHint')}</p></div>}

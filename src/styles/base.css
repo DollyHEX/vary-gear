@@ -285,6 +285,9 @@ a { color: var(--vg-color-primary-strong); }
 .vg-sparkle { position: fixed; inset: 0; pointer-events: none; }
 
 /* ---------- 印刷（チートシート：A4よこ・1レイヤー1枚・ボタンなし） ---------- */
+/* @page は外にも置く（ブラウザによっては @media print の中の @page を見ないため） */
+@page { size: A4 landscape; margin: 10mm; }
+.vg-print-hint { margin: var(--vg-space-1) 0 0; font-size: var(--vg-font-size-sm); color: var(--vg-color-text-soft); }
 @media print {
   @page { size: A4 landscape; margin: 10mm; }
   body { background: var(--vg-sheet-key-bg); }
