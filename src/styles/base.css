@@ -210,7 +210,8 @@ a { color: var(--vg-color-primary-strong); }
 .vg-key--changed { background: var(--vg-color-key-changed); }
 .vg-key--mismatch, .vg-key--unsure { box-shadow: inset 0 0 0 3px var(--vg-color-warn); }
 .vg-key--lock { background: var(--vg-color-key-lock); animation: vg-glow 1s ease-in-out infinite alternate; }
-.vg-key--encoder { border-radius: 50%; }
+/* ツマミ：回す向きの印は、角のまるみで欠けない上のまん中に。その分、中身を下げる */
+.vg-key--encoder { border-radius: 50%; padding-top: 8px; }
 .vg-key-big { font-size: var(--vg-font-size-md); font-weight: 700; line-height: 1.1; word-break: break-all; }
 /* レイヤーの名前は長いことがあるので、小さめの字で、ことばの切れめで折る */
 .vg-key-big--name { font-size: 11px; word-break: normal; overflow-wrap: anywhere; }
@@ -218,8 +219,11 @@ a { color: var(--vg-color-primary-strong); }
 .vg-key-big--combo { font-size: var(--vg-font-size-xs); word-break: normal; overflow-wrap: anywhere; }
 .vg-key-small { overflow-wrap: anywhere; font-size: 10px; line-height: 1.1; color: var(--vg-color-text-soft); }
 .vg-key-big--name + .vg-key-small { font-size: 9px; }
+.vg-key--encoder .vg-key-small { font-size: 9px; }
+.vg-key--encoder .vg-key-big--combo { font-size: 11px; }
+.vg-key--encoder .vg-key-big--name + .vg-key-small { max-width: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vg-key-addr { position: absolute; top: 1px; left: 4px; font-size: 9px; color: var(--vg-color-text-soft); }
-.vg-key-dir { position: absolute; top: 1px; right: 4px; font-size: 10px; color: var(--vg-color-text-soft); }
+.vg-key-dir { position: absolute; top: 2px; left: 0; right: 0; text-align: center; line-height: 1; font-size: 10px; color: var(--vg-color-text-soft); }
 .vg-key-numpad { font-size: 9px; padding: 0 3px; border-radius: 3px; background: var(--vg-color-primary-soft); }
 @keyframes vg-glow { from { box-shadow: 0 0 0 0 var(--vg-color-key-lock); } to { box-shadow: 0 0 12px 4px var(--vg-color-key-lock); } }
 @media (prefers-reduced-motion: reduce) { .vg-key--lock { animation: none; } .vg-sparkle { display: none; } }
@@ -278,11 +282,11 @@ a { color: var(--vg-color-primary-strong); }
   position: absolute; border: 1.5px solid var(--vg-sheet-border); border-radius: var(--vg-radius-md); background: var(--vg-sheet-key-bg);
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2px; overflow: hidden; gap: 1px;
 }
-.vg-sheet-key--encoder { border-radius: 40%; }
+.vg-sheet-key.vg-sheet-key--encoder { border-radius: 40%; padding-top: 11px; }
 .vg-sheet-key-icon { width: 22px; height: 22px; color: var(--vg-sheet-head); }
 .vg-sheet-key-memo { font-weight: 700; font-size: 14px; line-height: 1.15; word-break: break-word; }
 .vg-sheet-key-sub { font-size: 10px; line-height: 1.15; color: var(--vg-sheet-sub); }
-.vg-sheet-key-dir { position: absolute; top: 1px; right: 4px; font-size: 9px; color: var(--vg-sheet-sub); }
+.vg-sheet-key-dir { position: absolute; top: 2px; left: 0; right: 0; text-align: center; line-height: 1; font-size: 10px; color: var(--vg-sheet-sub); }
 .vg-sheet-key-two { display: flex; flex-direction: column; gap: 1px; width: 100%; }
 .vg-sheet-key-two > div { border-top: 1px dotted var(--vg-sheet-border); }
 .vg-sheet-key-two > div:first-child { border-top: 0; }
@@ -350,6 +354,12 @@ a { color: var(--vg-color-primary-strong); }
 .vg-sheet-key-hold { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
 .vg-sheet-key-hold-text { font-size: 11px; font-weight: 700; }
 .vg-sheet-key--lt .vg-sheet-key-memo { font-size: 12px; }
+/* ツマミのキーは角がまるいので、バッジは下のまん中、LT の字はまん中に寄せる */
+.vg-sheet-key--encoder .vg-sheet-key-badge { top: auto; bottom: 3px; right: auto; left: 50%; transform: translateX(-50%); }
+.vg-sheet-key--encoder.vg-sheet-key--layer { padding-bottom: 16px; }
+.vg-sheet-key--encoder.vg-sheet-key--layer .vg-sheet-key-memo { font-size: 12px; }
+.vg-sheet-key.vg-sheet-key--encoder.vg-sheet-key--lt { padding-top: 14px; }
+.vg-sheet-key--encoder .vg-sheet-key-tap, .vg-sheet-key--encoder .vg-sheet-key-hold { align-items: center; text-align: center; }
 .vg-sheet-mascot { right: var(--vg-space-3); bottom: var(--vg-space-3); }
 @media print { .vg-sheet-key--lt, .vg-sheet-layer-tab, .vg-sheet-title, .vg-sheet-key-badge { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .vg-sheet-mascot { display: block !important; } }
 
