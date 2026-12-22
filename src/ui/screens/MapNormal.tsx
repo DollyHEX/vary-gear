@@ -225,7 +225,8 @@ export function MapBoard({ addresses = false }: { addresses?: boolean }) {
   const work = s.work!
   const addr = useMemo(() => buildAddresses(work.def), [work.def])
   if (!ctx) return null
-  const lockKeys = new Set((s.lock && !s.lock.unlocked && (s.mode === 'tester' || s.pressSelect) ? s.lock.keys : []).map((k) => `${k.row},${k.col}`))
+  // 鍵の案内（LockGuide）が出ているあいだは、押すキーをいつも光らせる
+  const lockKeys = new Set((s.lock && !s.lock.unlocked ? s.lock.keys : []).map((k) => `${k.row},${k.col}`))
   const keyClass = (b: Box) => {
     const id = slotId(b.slot)
     const out: string[] = []

@@ -11,6 +11,7 @@ import { meaningOf, isSafeMeaning } from '../src/core/keycodes/friendly'
 import { session } from '../src/ui/session'
 import { Top } from '../src/ui/screens/Top'
 import { Legal } from '../src/ui/screens/Docs'
+import { MapNormal } from '../src/ui/screens/MapNormal'
 import { Toasts, Footer } from '../src/ui/components/Chrome'
 import { setLang } from '../src/i18n'
 
@@ -109,5 +110,24 @@ describe('VG002：印刷のひとこと・翻訳の札', () => {
       expect(container.textContent, `${l} ${kind}`).toContain(banner)
       cleanup()
     }
+  })
+})
+
+describe('鍵の案内：押すキーがかならず光る', () => {
+  for (const pressSelect of [false, true]) it(`案内が出ていれば、鍵のキーが光る（押してえらぶ：${pressSelect ? 'オン' : 'オフ'}）`, async () => {
+    await act(async () => { await session.disconnect(); await session.startDemo({ locked: true }); await session.refreshLock() })
+    act(() => { session.go('map'); session.setPressSelect(pressSelect) })
+    const { container } = render(<MapNormal />)
+    expect(container.querySelector('.vg-lock-guide')).not.toBeNull()
+    expect(container.querySelectorAll('.vg-key--lock').length).toBe(session.get().lock!.keys.length)
+    act(() => session.setPressSelect(false))
+    await act(async () => { await session.disconnect() })
+  })
+  it('鍵が開いていれば、案内も光るキーも出ない', async () => {
+    await act(async () => { await session.disconnect(); await session.startDemo({ locked: false }); await session.refreshLock() })
+    act(() => session.go('map'))
+    const { container } = render(<MapNormal />)
+    expect(container.querySelector('.vg-lock-guide')).toBeNull()
+    expect(container.querySelectorAll('.vg-key--lock').length).toBe(0)
   })
 })
