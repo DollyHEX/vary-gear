@@ -166,4 +166,6 @@ it('細いスマホ（320px）で画面が横に広がらないよう、デバ�
   const rule = (sel: string) => css.slice(css.indexOf(`${sel} {`), css.indexOf('}', css.indexOf(`${sel} {`)))
   expect(rule('.vg-device-pill')).toContain('flex-wrap: wrap')
   expect(rule('.vg-doc')).toContain('overflow-wrap: anywhere')
+  // ことばのボタンは「日本／語」のように途中で折らない
+  expect(rule('.vg-lang-button')).toContain('white-space: nowrap')
 })
