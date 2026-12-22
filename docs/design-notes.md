@@ -80,6 +80,7 @@
 | `.vg-keyboard-wrap`・`.vg-keyboard` | キーボードの絵 |
 | `.vg-key` | キー1個。`--selected`・`--changed`・`--pressed`・`--lock`・`--mismatch`・`--unsure`・`--encoder` |
 | `.vg-key-big--name` | レイヤーに移るキーの、レイヤーの名前（長いので小さめの字。64px のキーにおさまるように） |
+| `.vg-key-big--combo` | 「Ctrl＋Shift＋Z」のような＋つきの字（小さめ。＋のところで折る） |
 | `.vg-key-big`・`.vg-key-small`・`.vg-key-addr` | キーの上の大きい字・やさしい名前・番地（A1 など） |
 | `.vg-lock-guide`・`.vg-lock-now`・`.vg-lock-start` | 鍵の案内の箱・いまの説明・「鍵を開ける」 |
 | `.vg-lock-bar`・`.vg-lock-bar-fill` | 鍵のあきぐあいのバー（幅はプログラムが変える） |
