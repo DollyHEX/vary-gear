@@ -81,6 +81,7 @@
 | `.vg-key` | キー1個。`--selected`・`--changed`・`--pressed`・`--lock`・`--mismatch`・`--unsure`・`--encoder` |
 | `.vg-key-big--name` | レイヤーに移るキーの、レイヤーの名前（長いので小さめの字。64px のキーにおさまるように） |
 | `.vg-key-big--combo` | 「Ctrl＋Shift＋Z」のような＋つきの字（小さめ。＋のところで折る） |
+| `.vg-key-dir` | ツマミの回す向き「↺」「↻」（上のまん中。角に置くとまるみで欠ける） |
 | `.vg-key-big`・`.vg-key-small`・`.vg-key-addr` | キーの上の大きい字・やさしい名前・番地（A1 など） |
 | `.vg-lock-guide`・`.vg-lock-now`・`.vg-lock-start` | 鍵の案内の箱・いまの説明・「鍵を開ける」 |
 | `.vg-lock-bar`・`.vg-lock-bar-fill` | 鍵のあきぐあいのバー（幅はプログラムが変える） |
@@ -97,6 +98,7 @@
 | `.vg-sheet-scroll` | 幅 959px までの画面で、キーを横にすべらせる箱（印刷と広い画面では、ないのと同じ） |
 | `.vg-sheet-header`・`.vg-sheet-title`・`.vg-sheet-meta` | 上の帯（Keyboard・Layer）と日付 |
 | `.vg-sheet-key` | キー1個。`--lt`（ななめに分ける）・`--layer`・`--encoder` |
+| `.vg-sheet-key-dir` | ツマミの回す向き「↺」「↻」（上のまん中） |
 | `.vg-sheet-key-icon`・`.vg-sheet-key-memo`・`.vg-sheet-key-sub` | アイコン・メモ（大きく）・中身（小さく） |
 | `.vg-sheet-key-tap`・`.vg-sheet-key-hold` | LT のふたつの顔 |
 | `.vg-sheet-key-badge` | レイヤーキーの「L1」バッジ |
