@@ -169,3 +169,12 @@ it('細いスマホ（320px）で画面が横に広がらないよう、デバ�
   // ことばのボタンは「日本／語」のように途中で折らない
   expect(rule('.vg-lang-button')).toContain('white-space: nowrap')
 })
+
+it('ツマミの「↺」「↻」は、角のまるみで欠けない上のまん中に置く', () => {
+  const css = readFileSync(resolve(process.cwd(), 'src/styles/base.css'), 'utf8')
+  for (const sel of ['.vg-key-dir', '.vg-sheet-key-dir']) {
+    const at = css.indexOf(`${sel} {`)
+    const rule = css.slice(at, css.indexOf('}', at))
+    expect(rule).toContain('left: 0; right: 0; text-align: center')
+  }
+})
