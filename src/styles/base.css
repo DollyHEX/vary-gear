@@ -343,3 +343,21 @@ a { color: var(--vg-color-primary-strong); }
 .vg-sheet-key--lt .vg-sheet-key-memo { font-size: 12px; }
 .vg-sheet-mascot { right: var(--vg-space-3); bottom: var(--vg-space-3); }
 @media print { .vg-sheet-key--lt, .vg-sheet-layer-tab, .vg-sheet-title, .vg-sheet-key-badge { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .vg-sheet-mascot { display: block !important; } }
+
+/* チートシート：せまい画面では A4 の形をやめて、たてに並べる（印刷は A4 のまま） */
+.vg-sheet-scroll { display: contents; }
+@media screen and (max-width: 959px) {
+  .vg-sheet { aspect-ratio: auto; padding: var(--vg-space-4); }
+  .vg-sheet-header { flex-direction: column; align-items: stretch; gap: var(--vg-space-2); }
+  .vg-sheet-title { flex: none; flex-wrap: wrap; gap: var(--vg-space-1) var(--vg-space-4); padding: var(--vg-space-2) var(--vg-space-4); font-size: var(--vg-font-size-md); border-radius: var(--vg-radius-lg); overflow-wrap: anywhere; }
+  .vg-sheet-title-sep { display: none; }
+  .vg-sheet-head-icon { flex: none; }
+  .vg-sheet-meta { white-space: normal; }
+  .vg-sheet-body { flex-direction: column; }
+  .vg-sheet-scroll { display: block; overflow-x: auto; padding: 4px; }
+  .vg-sheet-board { width: calc(var(--vg-sheet-cols) * 84px); max-width: none; height: auto; }
+  .vg-sheet-side { flex: none; }
+  .vg-sheet-side .vg-sheet-words { font-size: var(--vg-font-size-sm); }
+  .vg-sheet-layer-tab { align-self: flex-start; flex-direction: row; gap: var(--vg-space-2); padding: var(--vg-space-1) var(--vg-space-3); }
+  .vg-sheet-layer-tab strong { font-size: var(--vg-font-size-lg); }
+}
