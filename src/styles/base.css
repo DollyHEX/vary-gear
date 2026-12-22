@@ -205,7 +205,9 @@ a { color: var(--vg-color-primary-strong); }
 .vg-key-big { font-size: var(--vg-font-size-md); font-weight: 700; line-height: 1.1; word-break: break-all; }
 /* レイヤーの名前は長いことがあるので、小さめの字で、ことばの切れめで折る */
 .vg-key-big--name { font-size: 11px; word-break: normal; overflow-wrap: anywhere; }
-.vg-key-small { font-size: 10px; line-height: 1.1; color: var(--vg-color-text-soft); }
+/* 「Ctrl＋Shift＋Z」は、＋のところで折る */
+.vg-key-big--combo { font-size: var(--vg-font-size-xs); word-break: normal; overflow-wrap: anywhere; }
+.vg-key-small { overflow-wrap: anywhere; font-size: 10px; line-height: 1.1; color: var(--vg-color-text-soft); }
 .vg-key-big--name + .vg-key-small { font-size: 9px; }
 .vg-key-addr { position: absolute; top: 1px; left: 4px; font-size: 9px; color: var(--vg-color-text-soft); }
 .vg-key-dir { position: absolute; top: 1px; right: 4px; font-size: 10px; color: var(--vg-color-text-soft); }
