@@ -70,7 +70,7 @@ function SheetBoard({ s, layer, selected, onPick }: { s: SessionState; layer: nu
     transform: b.kle.r ? `rotate(${b.kle.r}deg)` : undefined,
   })
   return (
-    <div className="vg-sheet-board" style={{ aspectRatio: `${size.w} / ${size.h}` }}>
+    <div className="vg-sheet-board" style={{ aspectRatio: `${size.w} / ${size.h}`, '--vg-sheet-cols': size.w } as CSSProperties}>
       {boxes.map((b) => {
         const id = slotId(b.slot)
         const f = faceOf(getSlot(work, b.slot), ctx)
@@ -309,7 +309,9 @@ export function Sheet() {
             </header>
             {reachedByTo(s, l) && !hasReturnKey(s, l) && <p className="vg-notice vg-no-print vg-return-warn">{t('sheet.returnAsk')}</p>}
             <div className="vg-sheet-body">
-              <SheetBoard s={s} layer={l} selected={picked && picked.layer === l ? slotId(picked) : null} onPick={(slot) => setPicked(slot)} />
+              <div className="vg-sheet-scroll">
+                <SheetBoard s={s} layer={l} selected={picked && picked.layer === l ? slotId(picked) : null} onPick={(slot) => setPicked(slot)} />
+              </div>
               <div className="vg-sheet-side">
                 <div className="vg-sheet-layer-tab"><span>{t('map.layer')}</span><strong>{l}</strong></div>
                 <WordsTable s={s} layer={l} />

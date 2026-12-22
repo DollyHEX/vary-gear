@@ -152,3 +152,11 @@ describe('印刷とビルド', () => {
     }
   })
 })
+
+it('せまい画面の並びは画面だけに効かせ、印刷の A4 には効かせない', () => {
+  const css = readFileSync(resolve(process.cwd(), 'src/styles/base.css'), 'utf8')
+  const at = css.indexOf('.vg-sheet { aspect-ratio: auto; padding')
+  expect(at).toBeGreaterThan(0)
+  expect(css.slice(css.lastIndexOf('@media', at), at)).toContain('@media screen and (max-width: 959px)')
+  expect(css).toContain('.vg-sheet-scroll { display: contents; }')
+})
