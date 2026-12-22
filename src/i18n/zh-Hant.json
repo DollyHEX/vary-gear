@@ -94,7 +94,7 @@
     "wayWords": "用文字寫",
     "wayWordsHint": "例如「重做」「回到這裡」。會留下作為備註",
     "wayBuild": "組合快捷鍵",
-    "wayBuildHint": "按 ⌃ ⌥ ⇧ ⌘ → 選 1 個鍵 → 完成",
+    "wayBuildHint": "按 {{mods}} → 選 1 個鍵 → 完成",
     "wayPick": "從清單中選",
     "wayPickHint": "給熟悉 Vial 的人",
     "search": "搜尋（⌘Z、Ctrl+Z、復原等）",
