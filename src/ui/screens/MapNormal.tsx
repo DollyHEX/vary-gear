@@ -139,7 +139,7 @@ export function DiffDialog({ onClose }: { onClose: () => void }) {
             </table>
           </>
         )}
-        <p className="vg-field-label">{t('first.p3')}</p>
+        <p className="vg-field-label">{t('save.backupNote')}</p>
         <div className="vg-dialog-actions">
           <button type="button" className="vg-button" onClick={onClose}>{t('save.cancel')}</button>
           <button type="button" className="vg-button vg-button--primary vg-diff-confirm" disabled={chosen.length === 0 || !!s.busy || !!s.unlock}

@@ -61,14 +61,13 @@
     "guideLink": "Full user guide"
   },
   "first": {
-    "title": "Do you have a file you saved before?",
-    "body": "Load it and everything goes in at once.",
-    "load": "Load mapping",
-    "skip": "Not now",
-    "important": "Three important things",
-    "p1": "Files are read only on this computer. Nothing is sent anywhere.",
-    "p2": "Macros are never added automatically.",
-    "p3": "Your settings are backed up automatically before writing to the device."
+    "title": "Connected!",
+    "body": "You can start with the settings already on your keyboard.",
+    "start": "Start now",
+    "startDesc": "New here? Choose this. You don't need a file.",
+    "load": "Load a settings file",
+    "loadDesc": "For people with a .vil file saved from Vary Gear or Vial.",
+    "note": "You can also load a file later. Files are read only on this computer and never sent anywhere."
   },
   "map": {
     "title": "Map as usual",
@@ -199,7 +198,8 @@
     "approve": "Checked, write it",
     "backups": "Backups",
     "restore": "Restore this backup",
-    "noBackups": "No backups yet"
+    "noBackups": "No backups yet",
+    "backupNote": "Your settings are backed up automatically before writing to the device."
   },
   "load": {
     "title": "Load mapping",

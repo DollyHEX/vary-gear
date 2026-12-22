@@ -8,12 +8,21 @@ import { Icon } from '../components/Icon'
 import { readFileText } from '../download'
 import { VIL_MAX_LENGTH } from '../../core/vil'
 
-export function LoadVilButton({ className = 'vg-button', label = 'save.load' }: { className?: string; label?: string }) {
+function ChoiceText({ icon, title, desc }: { icon: string; title: string; desc: string }) {
+  return (
+    <>
+      <Icon name={icon} className="vg-choice-icon" />
+      <span className="vg-choice-text"><strong>{title}</strong><small>{desc}</small></span>
+    </>
+  )
+}
+
+export function LoadVilButton({ className = 'vg-button', label = 'save.load', desc }: { className?: string; label?: string; desc?: string }) {
   const ref = useRef<HTMLInputElement>(null)
   return (
     <>
       <button type="button" className={`${className} vg-load-button`} onClick={() => ref.current?.click()}>
-        <Icon name="Upload" /> {t(label)}
+        {desc ? <ChoiceText icon="Upload" title={t(label)} desc={t(desc)} /> : <><Icon name="Upload" /> {t(label)}</>}
       </button>
       <input
         ref={ref}
@@ -35,23 +44,21 @@ export function LoadVilButton({ className = 'vg-button', label = 'save.load' }: 
   )
 }
 
+/** はじめてつないだとき。ファイルのない人（ほとんどの人）が迷わないよう「このまま始める」を先に、大きく出す */
 export function FirstPrompt() {
   useLang()
   return (
-    <div className="vg-dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="vg-first-title">
+    <div className="vg-dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="vg-first-title" onKeyDown={(e) => { if (e.key === 'Escape') session.dismissFirst() }}>
       <div className="vg-dialog vg-first">
         <h2 id="vg-first-title">{t('first.title')}</h2>
         <p>{t('first.body')}</p>
-        <h3>{t('first.important')}</h3>
-        <ol className="vg-important">
-          <li>{t('first.p1')}</li>
-          <li>{t('first.p2')}</li>
-          <li>{t('first.p3')}</li>
-        </ol>
-        <div className="vg-dialog-actions">
-          <button type="button" className="vg-button" onClick={() => session.dismissFirst()}>{t('first.skip')}</button>
-          <LoadVilButton className="vg-button vg-button--primary" label="first.load" />
+        <div className="vg-choices">
+          <button type="button" className="vg-choice vg-choice--primary vg-first-start" autoFocus onClick={() => session.dismissFirst()}>
+            <ChoiceText icon="Keyboard" title={t('first.start')} desc={t('first.startDesc')} />
+          </button>
+          <LoadVilButton className="vg-choice" label="first.load" desc="first.loadDesc" />
         </div>
+        <p className="vg-mode-desc">{t('first.note')}</p>
       </div>
     </div>
   )

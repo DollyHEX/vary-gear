@@ -130,6 +130,14 @@ a { color: var(--vg-color-primary-strong); }
   padding: var(--vg-space-5); width: min(720px, 100%); max-height: 90vh; overflow: auto;
 }
 .vg-dialog h2 { margin-top: 0; }
+.vg-choices { display: flex; flex-direction: column; gap: var(--vg-space-3); margin: var(--vg-space-4) 0; }
+.vg-choice { display: flex; align-items: center; gap: var(--vg-space-4); width: 100%; padding: var(--vg-space-4); text-align: left; border: 1px solid var(--vg-color-border); border-radius: var(--vg-radius-lg); background: var(--vg-color-surface); color: var(--vg-color-text); cursor: pointer; }
+.vg-choice:hover { border-color: var(--vg-color-primary); }
+.vg-choice--primary { background: var(--vg-color-primary-strong); border-color: var(--vg-color-primary-strong); color: var(--vg-color-on-primary); }
+.vg-choice-icon { flex: none; width: 28px; height: 28px; }
+.vg-choice-text { display: flex; flex-direction: column; gap: var(--vg-space-1); }
+.vg-choice-text strong { font-size: var(--vg-font-size-lg); }
+.vg-choice-text small { font-size: var(--vg-font-size-sm); }
 .vg-dialog-actions { display: flex; gap: var(--vg-space-3); justify-content: flex-end; flex-wrap: wrap; margin-top: var(--vg-space-4); }
 .vg-important { padding-left: var(--vg-space-5); }
 

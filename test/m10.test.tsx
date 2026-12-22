@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // M10 の点検：へんなファイルは止まる・画面に出ないことば・Chrome 以外のお知らせ
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { render, cleanup, act, fireEvent } from '@testing-library/react'
@@ -13,6 +13,7 @@ import { Top } from '../src/ui/screens/Top'
 import { Legal } from '../src/ui/screens/Docs'
 import { MockKeyboard } from '../src/transport/mock/mock-device'
 import { Transport, TimeoutError } from '../src/transport/transport'
+import { Paths } from '../src/ui/screens/Paths'
 import { MapWords } from '../src/ui/screens/MapWords'
 import { MapNormal } from '../src/ui/screens/MapNormal'
 import { searchShortcuts } from '../src/core/keycodes/shortcut'
@@ -259,4 +260,35 @@ describe('鍵を開けるときのバー', () => {
     await wait(200)
     expect(bar(container)).not.toBeNull()
   })
+})
+
+describe('はじめてつないだときの案内', () => {
+  for (const lang of ['ja', 'en', 'zh-Hant'] as const) it(`${lang}：選ぶのは2つだけで、「このまま始める」が先。押すと閉じる`, async () => {
+    setLang(lang)
+    await act(async () => { await session.disconnect(); await session.startDemo() })
+    act(() => { (session as unknown as { set(p: object): void }).set({ firstPrompt: true }) })
+    const { container } = render(<Paths />)
+    const buttons = [...container.querySelectorAll('.vg-first button')]
+    expect(buttons.length).toBe(2)
+    expect(buttons[0].classList.contains('vg-first-start')).toBe(true)
+    expect(document.activeElement).toBe(buttons[0])
+    expect(container.querySelector('.vg-first')!.textContent).not.toMatch(/first\./)
+    act(() => { fireEvent.click(buttons[0]) })
+    expect(container.querySelector('.vg-first')).toBeNull()
+    await act(async () => { await session.disconnect() })
+  })
+})
+
+it('画面で使っていることばは、3つの辞書にぜんぶある', () => {
+  const files = readdirSync(at('src'), { recursive: true }).map(String).filter((f) => /\.tsx?$/.test(f))
+  const used = new Set<string>()
+  for (const f of files) {
+    const src = readFileSync(join(ROOT, 'src', f), 'utf8')
+    for (const m of src.matchAll(/(?:\bt|\.toast)\('([a-zA-Z]+\.[A-Za-z0-9_]+)'|(?:label|desc)="([a-z]+\.[A-Za-z0-9_]+)"/g)) used.add(m[1] ?? m[2])
+  }
+  expect(used.size).toBeGreaterThan(100)
+  for (const l of ['ja', 'en', 'zh-Hant']) {
+    const d = JSON.parse(readFileSync(at(`src/i18n/${l}.json`), 'utf8'))
+    expect([...used].filter((k) => { const [a, b] = k.split('.'); return typeof d[a]?.[b] !== 'string' }), l).toEqual([])
+  }
 })
