@@ -18,7 +18,7 @@ import { MapWords } from '../src/ui/screens/MapWords'
 import { MapNormal } from '../src/ui/screens/MapNormal'
 import { searchShortcuts } from '../src/core/keycodes/shortcut'
 import { Toasts, Footer } from '../src/ui/components/Chrome'
-import { setLang } from '../src/i18n'
+import { setLang, t } from '../src/i18n'
 
 const ROOT = resolve(__dirname, '..')
 const at = (p: string) => join(ROOT, p)
@@ -297,4 +297,22 @@ it('画面で使っていることばは、3つの辞書にぜんぶある', () 
     const d = JSON.parse(readFileSync(at(`src/i18n/${l}.json`), 'utf8'))
     expect([...used].filter((k) => { const [a, b] = k.split('.'); return typeof d[a]?.[b] !== 'string' }), l).toEqual([])
   }
+})
+
+describe('見学用のキーボードの名前と、残り時間の文', () => {
+  it('名前は、ことばを変えると画面もファイル名も変わる', async () => {
+    setLang('ja')
+    await act(async () => { await session.disconnect(); await session.startDemo() })
+    const { container } = render(<Paths />)
+    for (const [lang, name] of [['ja', 'DollyHEX Pad（見学用）'], ['en', 'DollyHEX Pad (demo)'], ['zh-Hant', 'DollyHEX Pad（示範用）']] as const) {
+      act(() => { setLang(lang) })
+      expect(container.querySelector('.vg-device-name')!.textContent).toBe(name)
+      expect(session.shownName()).toBe(name)
+    }
+    expect(new MockKeyboard().productName).toBe('DollyHEX Pad（見学用）')
+    await act(async () => { await session.disconnect() })
+  })
+  it('英語の残り時間は、1 でも 6 でも正しい書きかた', () => {
+    for (const n of [1, 6]) expect(t('lock.hold', { n }, 'en')).toBe(`Keep holding — about ${n} sec left`)
+  })
 })

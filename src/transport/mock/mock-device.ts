@@ -15,6 +15,9 @@ const ENCODERS = 3
 const MACRO_COUNT = 4
 const MACRO_SIZE = 512
 
+/** 見学用の子が名のる名前。画面には connect.demoName（ことばごと）を出す */
+export const MOCK_PRODUCT_NAME = 'DollyHEX Pad（見学用）'
+
 /** 見学用の子の最初の割り当て（.vil と同じ名前で書く） */
 const KEYMAP: string[][][] = [
   // 0：クリスタ（Mac）
@@ -81,7 +84,7 @@ export interface MockOptions {
 }
 
 export class MockKeyboard implements RawPort {
-  readonly productName = 'DollyHEX Pad（見学用）'
+  readonly productName = MOCK_PRODUCT_NAME
   readonly vendorId = 0xd010
   readonly productId = 0x0f00
   readonly defXz = b64(MOCK_DEF_XZ_BASE64)

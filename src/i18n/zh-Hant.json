@@ -42,7 +42,8 @@
     "connected": "連線中",
     "demoBadge": "參觀中",
     "disconnect": "中斷連線",
-    "openOther": "請先關閉其他程式（例如 Vial），再試一次。"
+    "openOther": "請先關閉其他程式（例如 Vial），再試一次。",
+    "demoName": "DollyHEX Pad（示範用）"
   },
   "steps": {
     "connect": "連線",
