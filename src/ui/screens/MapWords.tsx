@@ -5,7 +5,7 @@ import { t, useLang } from '../../i18n'
 import { session, useSession } from '../session'
 import { DeviceBar, Mascot } from '../components/Chrome'
 import { Icon } from '../components/Icon'
-import { LayerTabs, MapBoard, SaveBar, useFaceCtx, ModeSwitch } from './MapNormal'
+import { LayerTabs, LockGuide, MapBoard, SaveBar, useFaceCtx, ModeSwitch } from './MapNormal'
 import { boxesFor, boardSize } from '../components/KeyboardView'
 import { buildAiFileText, resendText, ANSWER_MAX_LENGTH, type AnswerProblem } from '../../core/ai-file'
 import { addressOf, buildAddresses } from '../../core/address'
@@ -97,6 +97,7 @@ export function MapWords() {
       <div className="vg-words">
         <div className="vg-map-left">
           <LayerTabs />
+          <LockGuide activeOnly />
           <MapBoard addresses />
           {sel && (
             <div className="vg-panel vg-want-panel">

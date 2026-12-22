@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // ふつうにマッピング：レイヤーのタブ・キーボードの絵・えらんだキーの係・保存
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { t, useLang } from '../../i18n'
-import { session, useSession, type Mode } from '../session'
+import type { LockStatus } from '../../core/write'
+import { session, useSession, UNLOCK_POLL_MS, type Mode } from '../session'
 import { DeviceBar, Mascot } from '../components/Chrome'
 import { KeyboardView, type Box } from '../components/KeyboardView'
 import { KeyEditor, KeyFaceView } from '../components/KeyEditor'
@@ -141,7 +142,7 @@ export function DiffDialog({ onClose }: { onClose: () => void }) {
         <p className="vg-field-label">{t('first.p3')}</p>
         <div className="vg-dialog-actions">
           <button type="button" className="vg-button" onClick={onClose}>{t('save.cancel')}</button>
-          <button type="button" className="vg-button vg-button--primary vg-diff-confirm" disabled={chosen.length === 0 || !!s.busy}
+          <button type="button" className="vg-button vg-button--primary vg-diff-confirm" disabled={chosen.length === 0 || !!s.busy || !!s.unlock}
             onClick={async () => { onClose(); await session.saveToDevice(chosen) }}>
             {t('save.confirm')}（{chosen.length}）
           </button>
@@ -183,7 +184,7 @@ export function SaveBar() {
   return (
     <div className="vg-panel vg-savebar">
       <div className="vg-toolbar">
-        <button type="button" className="vg-button vg-button--primary vg-save-device" disabled={!s.gate.ok || pending === 0 || !!s.busy || s.mode === 'tester'} onClick={() => setDiff(true)}>
+        <button type="button" className="vg-button vg-button--primary vg-save-device" disabled={!s.gate.ok || pending === 0 || !!s.busy || !!s.unlock || s.mode === 'tester'} onClick={() => setDiff(true)}>
           <Icon name="Heart" /> {t('save.device')}
         </button>
         <button type="button" className="vg-button vg-save-file" onClick={() => session.exportVilFile()}><Icon name="Download" /> {t('save.file')}</button>
@@ -199,22 +200,47 @@ export function SaveBar() {
   )
 }
 
-export function LockGuide() {
+/** 鍵の案内が要るか（開いていても、とちゅうで止まった子には要る） */
+function needsUnlock(lock: LockStatus | null): boolean {
+  return !!lock && (!lock.unlocked || lock.inProgress)
+}
+
+/** activeOnly：開けているとちゅう（または、とちゅうで止まったとき）だけ出す */
+export function LockGuide({ activeOnly = false }: { activeOnly?: boolean }) {
   const s = useSession()
-  const [busy, setBusy] = useState(false)
-  if (!s.lock || s.lock.unlocked || s.source === 'mock' && !s.lock) return null
+  const box = useRef<HTMLDivElement>(null)
+  if (!needsUnlock(s.lock) || (activeOnly && !s.unlock && !s.lock?.inProgress)) return null
+  const u = s.unlock
+  const holding = !!u && u.left < u.total
+  const now = u
+    ? holding ? t('lock.hold', { n: Math.max(1, Math.ceil((u.left * UNLOCK_POLL_MS) / 1000)) }) : t('lock.howto')
+    : t(s.lock?.inProgress ? 'lock.replug' : 'lock.steps')
+  const percent = u && u.total ? Math.round(((u.total - u.left) / u.total) * 100) : 0
   return (
-    <div className="vg-notice vg-lock-guide">
+    <div className="vg-notice vg-lock-guide" ref={box} tabIndex={-1}>
       <strong>{t('lock.title')}：{t('lock.locked')}</strong>
-      <p>{t('tester.locked')}</p>
-      <button type="button" className="vg-button vg-button--primary" disabled={busy} onClick={async () => {
-        setBusy(true)
-        const ok = await session.unlock()
-        setBusy(false)
-        session.toast(ok ? 'lock.unlocked' : 'common.error', ok ? 'ok' : 'warn')
-      }}>
-        <Icon name="Unlock" /> {t('lock.howto')}
-      </button>
+      <p className="vg-lock-now" role="status">{now}</p>
+      {u ? (
+        <>
+          <div className="vg-lock-bar" role="progressbar" aria-label={t('lock.progress')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
+            <div className="vg-lock-bar-fill" style={{ width: `${percent}%` }} />
+          </div>
+          <p className="vg-mode-desc">{t('lock.cancelNote')}</p>
+        </>
+      ) : (
+        <>
+          <button type="button" className="vg-button vg-button--primary vg-lock-start" onClick={async () => {
+            const done = session.unlock()
+            box.current?.focus()
+            const ok = await done
+            if (ok) session.toast('lock.unlocked', 'ok')
+            else if (session.connected) session.toast('common.error', 'warn')
+          }}>
+            <Icon name="Unlock" /> {t('lock.open')}
+          </button>
+          {!s.lock?.inProgress && <p className="vg-mode-desc">{t('lock.beforeNote')} {t('lock.notNeeded')}</p>}
+        </>
+      )}
     </div>
   )
 }
@@ -226,7 +252,7 @@ export function MapBoard({ addresses = false }: { addresses?: boolean }) {
   const addr = useMemo(() => buildAddresses(work.def), [work.def])
   if (!ctx) return null
   // 鍵の案内（LockGuide）が出ているあいだは、押すキーをいつも光らせる
-  const lockKeys = new Set((s.lock && !s.lock.unlocked ? s.lock.keys : []).map((k) => `${k.row},${k.col}`))
+  const lockKeys = new Set((s.lock && needsUnlock(s.lock) ? s.lock.keys : []).map((k) => `${k.row},${k.col}`))
   const keyClass = (b: Box) => {
     const id = slotId(b.slot)
     const out: string[] = []

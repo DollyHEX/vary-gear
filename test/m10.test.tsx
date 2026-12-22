@@ -11,6 +11,9 @@ import { meaningOf, isSafeMeaning } from '../src/core/keycodes/friendly'
 import { session } from '../src/ui/session'
 import { Top } from '../src/ui/screens/Top'
 import { Legal } from '../src/ui/screens/Docs'
+import { MockKeyboard } from '../src/transport/mock/mock-device'
+import { Transport, TimeoutError } from '../src/transport/transport'
+import { MapWords } from '../src/ui/screens/MapWords'
 import { MapNormal } from '../src/ui/screens/MapNormal'
 import { searchShortcuts } from '../src/core/keycodes/shortcut'
 import { Toasts, Footer } from '../src/ui/components/Chrome'
@@ -149,5 +152,111 @@ describe('Alt が見つかる', () => {
   })
   it('検索でも Alt が出る', () => {
     for (const q of ['alt', 'Alt', 'option']) expect(JSON.stringify(searchShortcuts(q, 'jis', {})), q).toContain('KC_LALT')
+  })
+})
+
+describe('鍵を開けるときのバー', () => {
+  const mock = () => (session as unknown as { mock: MockKeyboard }).mock
+  const wait = (ms: number) => act(async () => { await new Promise((r) => setTimeout(r, ms)) })
+  const start = async () => {
+    await act(async () => { await session.disconnect(); await session.startDemo({ locked: true }); await session.refreshLock() })
+    act(() => session.go('map'))
+    return render(<MapNormal />).container
+  }
+  const bar = (c: HTMLElement) => c.querySelector('.vg-lock-bar')
+  const now = (c: HTMLElement) => Number(bar(c)!.getAttribute('aria-valuenow'))
+  afterEach(async () => { await act(async () => { await session.disconnect() }) })
+
+  it('ボタンでバーが出て、押すと進み、離すと0に戻り、最後まで押すと開く', async () => {
+    const c = await start()
+    expect(bar(c)).toBeNull()
+    act(() => { fireEvent.click(c.querySelector('.vg-lock-start')!) })
+    await wait(300)
+    expect(now(c)).toBe(0)
+    mock().pressed = new Set(mock().unlockKeys)
+    await wait(300)
+    expect(now(c)).toBeGreaterThan(0)
+    expect(c.querySelector('.vg-lock-now')!.textContent).toContain('そのまま')
+    mock().pressed = new Set(['0,0'])
+    await wait(300)
+    expect(now(c)).toBe(0)
+    mock().pressed = new Set(mock().unlockKeys)
+    await wait(1200)
+    expect(session.get().lock!.unlocked).toBe(true)
+    expect(session.get().unlock).toBeNull()
+    expect(c.querySelector('.vg-lock-guide')).toBeNull()
+    expect(c.querySelectorAll('.vg-key--lock').length).toBe(0)
+  })
+
+  it('開けているとちゅうは保存しない。本体にも書かない', async () => {
+    await start()
+    act(() => { void session.unlock() })
+    await wait(200)
+    const before = mock().writes.length
+    const slot = { kind: 'key', layer: 0, row: 0, col: 0 } as const
+    let r = ''
+    await act(async () => { r = await session.saveToDevice([{ slot, before: 0, after: 4 }]) })
+    expect(r).toBe('none')
+    expect(mock().writes.length).toBe(before)
+    expect(session.get().toasts.some((x) => x.key === 'lock.busy')).toBe(true)
+  })
+
+  it('とちゅうで切ると、抜き差しの案内が出て、待つのも終わる', async () => {
+    await start()
+    let done: boolean | null = null
+    act(() => { void session.unlock().then((v) => { done = v }) })
+    await wait(200)
+    await act(async () => { await session.disconnect() })
+    await wait(300)
+    expect(done).toBe(false)
+    expect(session.get().unlock).toBeNull()
+    expect(session.get().toasts.some((x) => x.key === 'lock.replug')).toBe(true)
+  })
+
+  it('とちゅうで止まったままの子は、中身を読まずに抜き差しの案内を出す', async () => {
+    await act(async () => { await session.disconnect() })
+    const m = new MockKeyboard({ locked: true })
+    m.unlockInProgress = true
+    await act(async () => { await (session as unknown as { begin(t: Transport, s: 'mock', n: string): Promise<void> }).begin(new Transport(m), 'mock', 'x') })
+    expect(session.get().work).toBeNull()
+    expect(session.get().toasts.some((x) => x.key === 'lock.replug')).toBe(true)
+  })
+
+  it('知らないうちに開いていた子には、始める命令を送らない', async () => {
+    await start()
+    mock().locked = false
+    let ok = false
+    await act(async () => { ok = await session.unlock() })
+    expect(ok).toBe(true)
+    expect(mock().unlockInProgress).toBe(false)
+    expect(session.get().lock!.inProgress).toBe(false)
+  })
+
+  it('返事が来なくなって状態も聞けないときは、保存をことわりつづける', async () => {
+    const c = await start()
+    const t = (session as unknown as { transport: Transport }).transport
+    const real = t.request.bind(t)
+    let sent = false
+    t.request = (b) => { if (b[1] === 0x06) { sent = true; return real(b) } return sent ? Promise.reject(new TimeoutError()) : real(b) }
+    let ok = true
+    await act(async () => { ok = await session.unlock() })
+    expect(ok).toBe(false)
+    expect(session.get().unlock).toBeNull()
+    let r = ''
+    await act(async () => { r = await session.saveToDevice([{ slot: { kind: 'key', layer: 0, row: 0, col: 0 }, before: 0, after: 4 }]) })
+    expect(r).toBe('none')
+    expect(session.get().toasts.some((x) => x.key === 'lock.busy')).toBe(true)
+    expect(c.querySelector('.vg-lock-now')!.textContent).toContain('抜き差し')
+  })
+
+  it('「ことばでマッピング」に移っても、開けているとちゅうのバーが見える', async () => {
+    await start()
+    cleanup()
+    act(() => session.go('words'))
+    const { container } = render(<MapWords />)
+    expect(container.querySelector('.vg-lock-guide')).toBeNull()
+    act(() => { void session.unlock() })
+    await wait(200)
+    expect(bar(container)).not.toBeNull()
   })
 })

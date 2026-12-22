@@ -88,6 +88,8 @@ a { color: var(--vg-color-primary-strong); }
   max-width: 640px; padding: var(--vg-space-3) var(--vg-space-4); border-radius: var(--vg-radius-md);
   background: var(--vg-color-warn-soft); color: var(--vg-color-text); text-align: left;
 }
+.vg-lock-bar { height: 14px; margin: var(--vg-space-2) 0; border-radius: var(--vg-radius-md); border: 1px solid var(--vg-color-border); background: var(--vg-color-surface); overflow: hidden; }
+.vg-lock-bar-fill { height: 100%; background: var(--vg-color-primary); transition: width 0.12s linear; }
 .vg-notice--info { background: var(--vg-color-primary-soft); }
 .vg-notice--ok { background: var(--vg-color-ok-soft); }
 .vg-notice--error { background: var(--vg-color-error-soft); }

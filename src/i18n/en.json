@@ -217,7 +217,15 @@
     "locked": "Locked",
     "unlocked": "Unlocked",
     "howto": "Hold down the lit keys together.",
-    "notNeeded": "Normal key assignments don't need unlocking."
+    "notNeeded": "Normal key assignments don't need unlocking.",
+    "open": "Unlock",
+    "steps": "Press the button, then hold down the lit keys together until the bar is full (about 6 seconds).",
+    "hold": "Keep holding (about {{n}} s left)",
+    "progress": "Unlock progress",
+    "cancelNote": "The keyboard can't type until it's unlocked. To stop partway, unplug the USB cable and plug it back in.",
+    "busy": "You can't save to the device while unlocking.",
+    "replug": "The keyboard stopped partway through unlocking. Unplug the USB cable, plug it back in, and connect again.",
+    "beforeNote": "Once you start, the keyboard can't type until it's unlocked."
   },
   "words": {
     "title": "Map with words",
@@ -319,8 +327,7 @@
     "title": "Key tester",
     "pressAny": "Try pressing a key",
     "press": "Press to choose",
-    "pressOn": "Press a real key to choose it on screen",
-    "locked": "First, hold down the lit keys once"
+    "pressOn": "Press a real key to choose it on screen"
   },
   "kn": {
     "KC_NO": "None",

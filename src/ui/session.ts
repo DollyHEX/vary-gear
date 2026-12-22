@@ -54,15 +54,23 @@ export interface SessionState {
   unsure: Record<string, true>
   pressed: Set<string>
   lock: LockStatus | null
+  /** 鍵を開けているとちゅう。left＝本体の「あと何回」、total＝はじめの数 */
+  unlock: { left: number; total: number } | null
   pressSelect: boolean
   dark: boolean
   lastAnswer: AnswerResult | null
 }
 
+/** 鍵のあきぐあいを聞く間隔（ミリ秒）。100 より長く */
+export const UNLOCK_POLL_MS = 120
+
+/** 前に鍵を開けるとちゅうで止まったままの子 */
+class UnlockStuckError extends Error {}
+
 const initial: SessionState = {
   screen: 'top', busy: null, source: null, deviceName: '', device: null, work: null, codec: null,
   extra: {}, mode: 'draft', hostLayout: guessLayout(), layer: 0, selected: null, toasts: [], lastWrite: null,
-  gate: { ok: false }, firstPrompt: false, mismatches: {}, unsure: {}, pressed: new Set(), lock: null,
+  gate: { ok: false }, firstPrompt: false, mismatches: {}, unsure: {}, pressed: new Set(), lock: null, unlock: null,
   pressSelect: false, dark: loadDark(), lastAnswer: null,
 }
 
@@ -173,6 +181,8 @@ class Session {
     this.set({ busy: 'reading', source })
     try {
       const { state } = await readKeyboard(t)
+      // 鍵を開けるとちゅうの子は、割り当てを聞いても答えない（送った通をそのまま返す）ので、読んだ中身を使わない
+      if (await this.stuckUnlocking(t)) throw new UnlockStuckError()
       const uid = state.uid
       const kv = storage()
       let extra = await loadExtra(kv, uid)
@@ -197,10 +207,12 @@ class Session {
       if (restored) this.toast('map.draftRestored', 'info')
       if (source === 'device') this.refreshLock()
     } catch (e) {
+      const stuck = e instanceof UnlockStuckError || (!(e instanceof DisconnectedError) && await this.stuckUnlocking(t))
       await t.close().catch(() => {})
       this.transport = null
       this.set({ busy: null, source: null })
-      if (e instanceof NotVialError) this.toast('connect.notVial', 'error')
+      if (stuck) this.toast('lock.replug', 'error')
+      else if (e instanceof NotVialError) this.toast('connect.notVial', 'error')
       else if (e instanceof TimeoutError) this.toast('connect.timeout', 'error')
       else this.toast('connect.failed', 'error')
     }
@@ -225,10 +237,12 @@ class Session {
 
   async disconnect() {
     const t = this.transport
+    const unlocking = !!this.s.unlock
     this.transport = null
     this.stopPolling()
     await t?.close().catch(() => {})
     this.set({ ...initial, dark: this.s.dark, hostLayout: this.s.hostLayout, toasts: [] })
+    if (unlocking) this.toast('lock.replug', 'warn')
   }
 
   get connected() {
@@ -391,6 +405,7 @@ class Session {
 
   /** 書く。ok＝ぜんぶ入って確かめられた / some＝一部だけ・確かめられない / none＝なにも書いていない */
   saveToDevice(changes: SlotChange[]): Promise<SaveOutcome> {
+    if (this.blockedByUnlock()) return Promise.resolve('none')
     return this.serial(() => this.saveNow(changes))
   }
 
@@ -469,6 +484,7 @@ class Session {
   }
 
   undoLast(): Promise<void> {
+    if (this.blockedByUnlock()) return Promise.resolve()
     return this.serial(() => this.undoNow())
   }
 
@@ -594,26 +610,63 @@ class Session {
     } catch { /* 古い子は答えないことがある */ }
   }
 
-  private unlocking = false
-  async unlock(signal?: { cancelled: boolean }) {
-    const t = this.transport
-    if (!t || this.unlocking) return false
-    this.unlocking = true
+  /** 鍵を開けるとちゅうの本体は、書く命令も読む命令も聞かないので、保存をことわる */
+  private blockedByUnlock(): boolean {
+    if (!this.s.unlock && !this.s.lock?.inProgress) return false
+    this.toast('lock.busy', 'warn')
+    return true
+  }
+
+  private async stuckUnlocking(t: Transport): Promise<boolean> {
     try {
-      await t.withUnlock(async () => {
-        await t.request([0xfe, 0x06])
-        for (let i = 0; i < 300 && !signal?.cancelled; i++) {
-          const r = await t.request([0xfe, 0x07])
-          if (r[0] === 1) break
-          await new Promise((res) => setTimeout(res, 100))
-        }
-      })
-      await this.refreshLock()
-      return !!this.s.lock?.unlocked
+      return (await readLockStatus(t)).inProgress
     } catch {
       return false
+    }
+  }
+
+  /** 鍵を開ける。始めたら、開くかつながりが切れるまで待つ
+   *  （本体には「やめる」命令がなく、とちゅうでやめるとキーが打てないまま残るため） */
+  unlock(): Promise<boolean> {
+    const t = this.transport
+    if (!t || this.s.unlock) return Promise.resolve(false)
+    this.set({ unlock: { left: 0, total: 0 } })
+    return this.serial(() => this.unlockNow(t))
+  }
+
+  private async unlockNow(t: Transport): Promise<boolean> {
+    try {
+      await t.withUnlock(async () => {
+        // もう開いている子に始めさせると、開いているのに「とちゅう」で残ってしまうので、先に聞く
+        const st = await readLockStatus(t)
+        if (st.unlocked && !st.inProgress) return
+        // 本当に終わったと聞けるまで「とちゅう」のあつかいにする（返事が来なくなっても、保存をことわりつづける）
+        this.set({ lock: { ...st, inProgress: true } })
+        await t.request([0xfe, 0x06])
+        let misses = 0
+        while (this.transport === t) {
+          try {
+            const r = await t.request([0xfe, 0x07])
+            misses = 0
+            if (r[0] === 1 && r[1] !== 1) break
+            const total = Math.max(this.s.unlock?.total ?? 0, r[2])
+            if (this.transport === t && (this.s.unlock?.left !== r[2] || this.s.unlock?.total !== total)) this.set({ unlock: { left: r[2], total } })
+          } catch (e) {
+            if (e instanceof DisconnectedError || ++misses >= 5) throw e
+          }
+          // 本体は、前の数えから 100ms をこえていないと、数をはじめに戻す。すこし長めに待つ
+          await new Promise((res) => setTimeout(res, UNLOCK_POLL_MS))
+        }
+      })
+      if (this.transport !== t) return false
+      await this.refreshLock()
+      return !!this.s.lock?.unlocked && !this.s.lock.inProgress
+    } catch {
+      // 返事が来なくなったとき：本体がとちゅうのままなら lock.inProgress が残り、保存はことわりつづける
+      if (this.transport === t) await this.refreshLock()
+      return false
     } finally {
-      this.unlocking = false
+      if (this.transport === t) this.set({ unlock: null })
     }
   }
 
@@ -630,7 +683,7 @@ class Session {
     this.refreshLock()
     let busy = false
     this.pollTimer = setInterval(async () => {
-      if (busy || !this.transport) return
+      if (busy || !this.transport || this.s.unlock) return
       busy = true
       try {
         const pressed = await readMatrix(t, work.def.rows, work.def.cols)

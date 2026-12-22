@@ -162,6 +162,8 @@ export class MockKeyboard implements RawPort {
     const out = new Uint8Array(MSG_LEN)
     out.set(d)
     const le32 = (v: number, o: number) => { out[o] = v & 0xff; out[o + 1] = (v >> 8) & 0xff; out[o + 2] = (v >> 16) & 0xff; out[o + 3] = (v >>> 24) & 0xff }
+    // 本物と同じ：鍵を開けるとちゅうは、Vial の一部の命令だけ聞く。ほかは送った通をそのまま返す
+    if (this.unlockInProgress && !(d[0] === 0xfe && [0x00, 0x01, 0x02, 0x05, 0x06, 0x07].includes(d[1]))) return out
     switch (d[0]) {
       case 0x01:
         out[1] = 0; out[2] = 9
@@ -254,12 +256,12 @@ export class MockKeyboard implements RawPort {
       case 0x05:
         // [0] ロックが外れているか、[1] 外している途中か、[2..] 外すキーの行列
         out[0] = this.locked ? 0 : 1
-        out[1] = 0
+        out[1] = this.unlockInProgress ? 1 : 0
         out[2] = 0; out[3] = 0; out[4] = 0; out[5] = 1
         out.fill(0xff, 6)
         return out
       case 0x06:
-        if (this.locked) { this.unlockInProgress = true; this.unlockCounter = 5 }
+        this.unlockInProgress = true; this.unlockCounter = 5 // 本物は、開いていても始めてしまう
         return out
       case 0x07: {
         if (this.unlockInProgress && this.unlockKeys.every((k) => this.pressed.has(k))) {
