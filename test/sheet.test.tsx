@@ -160,3 +160,10 @@ it('せまい画面の並びは画面だけに効かせ、印刷の A4 には効
   expect(css.slice(css.lastIndexOf('@media', at), at)).toContain('@media screen and (max-width: 959px)')
   expect(css).toContain('.vg-sheet-scroll { display: contents; }')
 })
+
+it('細いスマホ（320px）で画面が横に広がらないよう、デバイスの札と規約の長い文字は折り返す', () => {
+  const css = readFileSync(resolve(process.cwd(), 'src/styles/base.css'), 'utf8')
+  const rule = (sel: string) => css.slice(css.indexOf(`${sel} {`), css.indexOf('}', css.indexOf(`${sel} {`)))
+  expect(rule('.vg-device-pill')).toContain('flex-wrap: wrap')
+  expect(rule('.vg-doc')).toContain('overflow-wrap: anywhere')
+})
