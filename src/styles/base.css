@@ -97,10 +97,10 @@ a { color: var(--vg-color-primary-strong); }
 /* ---------- 上の帯（デバイス・足あと） ---------- */
 .vg-bar { display: flex; flex-wrap: wrap; gap: var(--vg-space-3); align-items: center; margin-bottom: var(--vg-space-4); }
 .vg-device-pill {
-  display: inline-flex; gap: var(--vg-space-2); align-items: center; padding: var(--vg-space-2) var(--vg-space-4);
+  display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: var(--vg-space-2); align-items: center; padding: var(--vg-space-2) var(--vg-space-4);
   background: var(--vg-color-surface); border: 1px solid var(--vg-color-border); border-radius: var(--vg-radius-pill); box-shadow: var(--vg-shadow-sm);
 }
-.vg-device-name { font-weight: 700; }
+.vg-device-name { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
 .vg-device-status { display: inline-flex; align-items: center; gap: var(--vg-space-1); font-size: var(--vg-font-size-sm); color: var(--vg-color-ok); }
 .vg-device-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .vg-steps { display: flex; gap: var(--vg-space-2); align-items: center; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
@@ -289,7 +289,7 @@ a { color: var(--vg-color-primary-strong); }
 .vg-icon-choice[aria-pressed="true"] { border-color: var(--vg-color-primary-strong); background: var(--vg-color-primary-soft); }
 
 /* ガイド・規約 */
-.vg-doc { max-width: 820px; margin: 0 auto; background: var(--vg-color-surface); padding: var(--vg-space-6); border-radius: var(--vg-radius-lg); border: 1px solid var(--vg-color-border); }
+.vg-doc { overflow-wrap: anywhere; max-width: 820px; margin: 0 auto; background: var(--vg-color-surface); padding: var(--vg-space-6); border-radius: var(--vg-radius-lg); border: 1px solid var(--vg-color-border); }
 .vg-doc h1 { margin-top: 0; }
 .vg-doc table { border-collapse: collapse; }
 .vg-doc td, .vg-doc th { border: 1px solid var(--vg-color-border); padding: var(--vg-space-1) var(--vg-space-2); }
