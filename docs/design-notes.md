@@ -49,6 +49,14 @@
 | `.vg-path-icon`・`.vg-path-card-title`・`.vg-path-card-desc` | カードの絵・題・説明 |
 | `.vg-ai-note` | 「AIに渡しても…」の注意 |
 
+はじめてつないだときの案内（`FirstPrompt`）
+
+| クラス | なに |
+|---|---|
+| `.vg-first` | 案内の箱（`.vg-dialog` の中） |
+| `.vg-choices`・`.vg-choice` | 2つからえらぶボタン。`--primary` が「このまま始める」（先に、いちばん目立つように） |
+| `.vg-choice-icon`・`.vg-choice-text` | 絵・題と説明 |
+
 ### 3. ことばでマッピング（ラフ「3_ことばでマッピング」）
 
 | クラス | なに |
@@ -72,6 +80,8 @@
 | `.vg-keyboard-wrap`・`.vg-keyboard` | キーボードの絵 |
 | `.vg-key` | キー1個。`--selected`・`--changed`・`--pressed`・`--lock`・`--mismatch`・`--unsure`・`--encoder` |
 | `.vg-key-big`・`.vg-key-small`・`.vg-key-addr` | キーの上の大きい字・やさしい名前・番地（A1 など） |
+| `.vg-lock-guide`・`.vg-lock-now`・`.vg-lock-start` | 鍵の案内の箱・いまの説明・「鍵を開ける」 |
+| `.vg-lock-bar`・`.vg-lock-bar-fill` | 鍵のあきぐあいのバー（幅はプログラムが変える） |
 | `.vg-editor`・`.vg-way`・`.vg-mod-toggle`・`.vg-pick` | えらんだキーの係（3つの入れかた） |
 | `.vg-save-device` | 「デバイスに保存 ♡」（いちばん目立つボタン） |
 | `.vg-save-file`・`.vg-load-button` | ファイルに保存・読みこむ（見つけやすく） |
@@ -90,6 +100,7 @@
 | `.vg-sheet-layer-tab` | 右の「レイヤー 0」の札 |
 | `.vg-sheet-words` | ことば表 |
 | `.vg-sheet-footer` | 下の小さな「Vary Gear」 |
+| `.vg-print-hint` | 印刷ボタンの下のひとこと（印刷には出ない） |
 | `.vg-sheet-mascot` | ねむるうさぎさんの空き箱 |
 
 ### まわり
@@ -102,4 +113,4 @@
 
 ## ブランチ
 
-- 見た目の作業は `design` ブランチで。`main` と合わせるのは、決めた日にまとめて
+- 見た目の作業は `design-2` ブランチで（公開版の `main` から分けたもの）。`main` と合わせるのは、決めた日にまとめて
