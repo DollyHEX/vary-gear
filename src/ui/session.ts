@@ -6,7 +6,7 @@ import { useSyncExternalStore } from 'react'
 import { Transport, TimeoutError, DisconnectedError } from '../transport/transport'
 import { WebHidPort, hasWebHid, requestDevice } from '../transport/webhid'
 import { MockKeyboard, MOCK_EXTRA, MOCK_PRODUCT_NAME, type MockOptions } from '../transport/mock/mock-device'
-import { t } from '../i18n'
+import { LANGS, onLangChange, t } from '../i18n'
 import { readKeyboard, NotVialError } from '../core/device'
 import { cloneState, diffKeys, getSlot, setSlot, slotId, type KeyboardState, type KeySlot, type SlotChange } from '../core/keymap'
 import { applyVilKeys, codecFor, exportVil, parseVil, vilHasMacroContent, VilError, type VaryGearExtra } from '../core/vil'
@@ -183,6 +183,29 @@ class Session {
     await this.begin(new Transport(this.mock), 'mock', this.mock.productName)
   }
 
+  /** 見学用の子が、はじめから持っているレイヤーの名前を使っているか（自分のファイルを読みこんだら false） */
+  private demoLayerNames = false
+
+  /**
+   * 見学用の子のレイヤー名を、いまのことばにする。はじめの名前のままの所だけ。
+   * 自分で付けた名前と、本物のキーボードの名前にはさわらない。
+   */
+  private localizeDemoLayers(extra: VaryGearExtra): VaryGearExtra {
+    const names = extra.layer_names
+    if (!this.demoLayerNames || !names) return extra
+    const next = names.map((name, i) => {
+      const key = `connect.demoLayer${i}`
+      return (i === 0 || i === 2) && LANGS.some((l) => t(key, undefined, l) === name) ? t(key) : name
+    })
+    return next.some((n, i) => n !== names[i]) ? { ...extra, layer_names: next } : extra
+  }
+
+  langChanged() {
+    if (this.s.source !== 'mock') return
+    const extra = this.localizeDemoLayers(this.s.extra)
+    if (extra !== this.s.extra) this.set({ extra })
+  }
+
   private async begin(t: Transport, source: 'device' | 'mock', name: string) {
     this.transport = t
     this.set({ busy: 'reading', source })
@@ -195,6 +218,8 @@ class Session {
       let extra = await loadExtra(kv, uid)
       const first = !extra
       if (!extra) extra = source === 'mock' ? structuredClone(MOCK_EXTRA) : {}
+      this.demoLayerNames = source === 'mock'
+      extra = this.localizeDemoLayers(extra)
       let work = cloneState(state)
       const draft = await loadDraft(kv, uid)
       let restored = false
@@ -568,6 +593,8 @@ class Session {
     const extra: VaryGearExtra = { ...this.s.extra }
     if (vil.uid === work.uid || !vil.uid) Object.assign(extra, vil.extra)
     else if (vil.extra.layer_names) extra.layer_names = vil.extra.layer_names
+    // ほかのキーボードのファイルの名前は、使う人が付けたもの。見学中でも訳さない
+    if (vil.uid !== work.uid && vil.extra.layer_names) this.demoLayerNames = false
     const n = diffKeys(work, state).length
     this.set({ work: state, extra, firstPrompt: false })
     this.persistDraft()
@@ -719,6 +746,7 @@ class Session {
 }
 
 export const session = new Session()
+onLangChange(() => session.langChanged())
 
 export function useSession(): SessionState {
   return useSyncExternalStore(session.subscribe, session.get, session.get)

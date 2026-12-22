@@ -43,7 +43,9 @@
     "demoBadge": "Exploring",
     "disconnect": "Disconnect",
     "openOther": "Close other apps (such as Vial), then try again.",
-    "demoName": "DollyHEX Pad (demo)"
+    "demoName": "DollyHEX Pad (demo)",
+    "demoLayer0": "Clip Studio",
+    "demoLayer2": "Mac everyday"
   },
   "steps": {
     "connect": "Connect",
