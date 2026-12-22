@@ -375,3 +375,18 @@ describe('見学用のキーボードのレイヤー名', () => {
     for (const l of LS) { setLang(l); expect(names()).toEqual(NAMES.ja) }
   })
 })
+
+it('＋つきの長いショートカットとレイヤーの名前は、小さめの字のクラスになる', async () => {
+  setLang('ja')
+  setStorage(new MemoryKV())
+  await act(async () => { await session.disconnect(); await session.startDemo() })
+  act(() => { session.go('map'); session.setLayer(3) })
+  const { container } = render(<MapNormal />)
+  const big = (text: string) => [...container.querySelectorAll('.vg-key .vg-key-big')].find((e) => e.textContent === text)!
+  expect(big('Alt＋F4').className).toContain('vg-key-big--combo')
+  expect(big('Win').className).toBe('vg-key-big')
+  act(() => { session.setLayer(0) })
+  expect(big('クリスタ').className).toContain('vg-key-big--name')
+  expect(big('⌘Z').className).toBe('vg-key-big')
+  await act(async () => { await session.disconnect() })
+})

@@ -37,18 +37,24 @@ export function codeToKc(code: string): string | null {
   return map[code] ?? null
 }
 
+/** 長い字はキー（64px）におさまる大きさにする：レイヤーの名前と、「Ctrl＋Shift＋Z」のような＋つき */
+function bigClass(face: Face): string {
+  if (face.kind === 'layer') return 'vg-key-big vg-key-big--name'
+  return /.＋./.test(face.big) ? 'vg-key-big vg-key-big--combo' : 'vg-key-big'
+}
+
 export function KeyFaceView({ face }: { face: Face }) {
   if (face.tap && face.hold) {
     return (
       <>
-        <span className="vg-key-big">{face.tap.big}</span>
+        <span className={bigClass(face.tap)}>{face.tap.big}</span>
         <span className="vg-key-small">{t('map.hold')}：{face.hold.big}</span>
       </>
     )
   }
   return (
     <>
-      <span className={`vg-key-big ${face.kind === 'layer' ? 'vg-key-big--name' : ''}`}>{face.big}</span>
+      <span className={bigClass(face)}>{face.big}</span>
       {face.small && <span className="vg-key-small">{face.small}</span>}
       {face.numpad && face.small !== t('map.numpad') && <span className="vg-key-numpad">{t('map.numpad')}</span>}
     </>
