@@ -94,6 +94,7 @@
 | クラス | なに |
 |---|---|
 | `.vg-sheet` | 1レイヤー1枚（印刷で A4 よこ1ページ） |
+| `.vg-sheet-scroll` | 幅 959px までの画面で、キーを横にすべらせる箱（印刷と広い画面では、ないのと同じ） |
 | `.vg-sheet-header`・`.vg-sheet-title`・`.vg-sheet-meta` | 上の帯（Keyboard・Layer）と日付 |
 | `.vg-sheet-key` | キー1個。`--lt`（ななめに分ける）・`--layer`・`--encoder` |
 | `.vg-sheet-key-icon`・`.vg-sheet-key-memo`・`.vg-sheet-key-sub` | アイコン・メモ（大きく）・中身（小さく） |
