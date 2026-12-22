@@ -110,9 +110,9 @@ export function KeyEditor({ ctx }: { ctx: FaceCtx }) {
     setBuilt(kc)
   }
 
-  // Mac は絵だけだと Alt（Option）が見つけにくいので、キーボードに書いてある名前もならべる
+  // 絵だけだと見つけにくいので名前もならべる。名前は OS ごとのもの（Mac は Option、Windows は Alt）だけにする
   const modDefs: [number, string][] = os === 'mac'
-    ? [[MOD.CTRL, '⌃ Ctrl'], [MOD.ALT, '⌥ Alt'], [MOD.SHIFT, '⇧ Shift'], [MOD.GUI, '⌘ Cmd']]
+    ? [[MOD.CTRL, '⌃ Ctrl'], [MOD.ALT, '⌥ Option'], [MOD.SHIFT, '⇧ Shift'], [MOD.GUI, '⌘ Cmd']]
     : [[MOD.CTRL, 'Ctrl'], [MOD.ALT, 'Alt'], [MOD.SHIFT, 'Shift'], [MOD.GUI, 'Win']]
 
   const layers = Array.from({ length: work.layers }, (_, i) => i)
@@ -132,7 +132,7 @@ export function KeyEditor({ ctx }: { ctx: FaceCtx }) {
   const pickItems = (() => {
     if (tab === 'shortcut') return SHORTCUTS.map((e) => ({ key: e.id, combo: parseShortcut(os === 'mac' ? e.mac : e.win)!, label: t(`sc.${e.id}`) }))
     const names = Object.keys(BASIC).filter((n) => BASIC[n].cat === tab || (tab === 'special' && (BASIC[n].cat === 'special' || BASIC[n].cat === 'layer')))
-    return names.filter((n) => codec.value(n) !== undefined).map((n) => ({ key: n, combo: { mods: 0, name: n } as Combo, label: os === 'mac' && (n === 'KC_LALT' || n === 'KC_RALT') ? `${t(`kn.${n}`)} / Alt` : '' }))
+    return names.filter((n) => codec.value(n) !== undefined).map((n) => ({ key: n, combo: { mods: 0, name: n } as Combo, label: '' }))
   })()
 
   return (
@@ -187,7 +187,7 @@ export function KeyEditor({ ctx }: { ctx: FaceCtx }) {
 
       <div className="vg-way vg-way--build">
         <h4>② {t('map.wayBuild')}</h4>
-        <p className="vg-way-hint">{t('map.wayBuildHint')}</p>
+        <p className="vg-way-hint">{t('map.wayBuildHint', { mods: os === 'mac' ? '⌃ ⌥ ⇧ ⌘' : 'Ctrl・Alt・Shift・Win' })}</p>
         <div className="vg-mods">
           {modDefs.map(([bit, label]) => (
             <button key={bit} type="button" className="vg-mod-toggle" aria-pressed={!!(mods & bit)} onClick={() => setMods(mods ^ bit)}>{label}</button>

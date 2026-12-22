@@ -94,7 +94,7 @@
     "wayWords": "Write in words",
     "wayWordsHint": "Like \"Redo\" or \"Back to here.\" Kept as a note",
     "wayBuild": "Build a shortcut",
-    "wayBuildHint": "Tap ⌃ ⌥ ⇧ ⌘ → pick 1 key → Done",
+    "wayBuildHint": "Tap {{mods}} → pick 1 key → Done",
     "wayPick": "Pick from the list",
     "wayPickHint": "For people used to Vial",
     "search": "Search (⌘Z, Ctrl+Z, Undo, etc.)",

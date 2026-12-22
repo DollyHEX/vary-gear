@@ -94,7 +94,7 @@
     "wayWords": "ことばで書く",
     "wayWordsHint": "「やり直し」「ここに戻る」など。メモとして残ります",
     "wayBuild": "ショートカットを組み立てる",
-    "wayBuildHint": "⌃ ⌥ ⇧ ⌘ をぽちぽち → キーを1つ → 完了",
+    "wayBuildHint": "{{mods}} をぽちぽち → キーを1つ → 完了",
     "wayPick": "一覧からえらぶ",
     "wayPickHint": "Vial に慣れた方むけ",
     "search": "探す（⌘Z・Ctrl+Z・取り消し など）",

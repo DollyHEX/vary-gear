@@ -137,15 +137,21 @@ describe('鍵の案内：押すキーがかならず光る', () => {
   })
 })
 
-describe('Alt が見つかる', () => {
-  for (const lang of ['ja', 'en', 'zh-Hant'] as const) for (const os of ['mac', 'win'] as const) it(`${lang}・${os}：修飾キーに Alt の字があり、押すと左 Alt が入る`, async () => {
+describe('Option / Alt は、レイヤーの OS の名前で出る', () => {
+  for (const lang of ['ja', 'en', 'zh-Hant'] as const) for (const os of ['mac', 'win'] as const) it(`${lang}・${os}：その OS の名前だけが出て、押すと左 Option / Alt が入る`, async () => {
     setLang(lang)
     await act(async () => { await session.disconnect(); await session.startDemo() })
     act(() => { session.go('map'); session.setLayerOs(0, os); session.select({ kind: 'key', layer: 0, row: 0, col: 0 }) })
     const { container } = render(<MapNormal />)
-    expect(container.querySelector('.vg-mods')!.textContent).toContain('Alt')
+    const [mine, other] = os === 'mac' ? [/Option|オプション/, /Alt/] : [/Alt/, /Option|オプション/]
+    const mods = container.querySelector('.vg-mods')!.textContent!
+    expect(mods).toMatch(mine)
+    expect(mods).not.toMatch(other)
+    expect(/[⌃⌥⇧⌘]/.test(container.querySelector('.vg-mods')!.parentElement!.textContent!)).toBe(os === 'mac')
     act(() => { fireEvent.click(container.querySelectorAll('.vg-way--pick .vg-picker-tab')[8]) })
-    const alts = [...container.querySelectorAll('.vg-way--pick .vg-pick')].filter((b) => b.textContent!.includes('Alt'))
+    const picks = [...container.querySelectorAll('.vg-way--pick .vg-pick')]
+    expect(picks.filter((b) => other.test(b.textContent! + b.getAttribute('title'))).length).toBe(0)
+    const alts = picks.filter((b) => mine.test(b.textContent!))
     expect(alts.length).toBe(2)
     act(() => { fireEvent.click(alts[0]) })
     expect(session.get().work!.keymap[0][0][0]).toBe(0xe2)
