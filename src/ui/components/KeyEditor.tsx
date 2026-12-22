@@ -48,7 +48,7 @@ export function KeyFaceView({ face }: { face: Face }) {
   }
   return (
     <>
-      <span className="vg-key-big">{face.big}</span>
+      <span className={`vg-key-big ${face.kind === 'layer' ? 'vg-key-big--name' : ''}`}>{face.big}</span>
       {face.small && <span className="vg-key-small">{face.small}</span>}
       {face.numpad && face.small !== t('map.numpad') && <span className="vg-key-numpad">{t('map.numpad')}</span>}
     </>

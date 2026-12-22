@@ -43,7 +43,9 @@
     "demoBadge": "見学中",
     "disconnect": "つながりを切る",
     "openOther": "ほかのアプリ（Vial など）を閉じてから、もう一度ためしてください。",
-    "demoName": "DollyHEX Pad（見学用）"
+    "demoName": "DollyHEX Pad（見学用）",
+    "demoLayer0": "クリスタ",
+    "demoLayer2": "Mac ふだん"
   },
   "steps": {
     "connect": "接続",

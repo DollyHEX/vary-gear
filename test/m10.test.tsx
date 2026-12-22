@@ -5,13 +5,15 @@ import { resolve, join } from 'node:path'
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { render, cleanup, act, fireEvent } from '@testing-library/react'
 import { buildDef } from '../src/core/vial-def'
-import { parseVil, stateFromVil, VIL_MAX_LENGTH, vilHasMacroContent } from '../src/core/vil'
+import { exportVil, parseVil, stateFromVil, VIL_MAX_LENGTH, vilHasMacroContent } from '../src/core/vil'
 import { MemoryKV, setStorage } from '../src/core/storage'
+import { saveExtra } from '../src/core/checkpoint'
+import { readKeyboard } from '../src/core/device'
 import { meaningOf, isSafeMeaning } from '../src/core/keycodes/friendly'
 import { session } from '../src/ui/session'
 import { Top } from '../src/ui/screens/Top'
 import { Legal } from '../src/ui/screens/Docs'
-import { MockKeyboard } from '../src/transport/mock/mock-device'
+import { MockKeyboard, MOCK_EXTRA } from '../src/transport/mock/mock-device'
 import { Transport, TimeoutError } from '../src/transport/transport'
 import { Paths } from '../src/ui/screens/Paths'
 import { MapWords } from '../src/ui/screens/MapWords'
@@ -314,5 +316,62 @@ describe('見学用のキーボードの名前と、残り時間の文', () => {
   })
   it('英語の残り時間は、1 でも 6 でも正しい書きかた', () => {
     for (const n of [1, 6]) expect(t('lock.hold', { n }, 'en')).toBe(`Keep holding — about ${n} sec left`)
+  })
+})
+
+describe('見学用のキーボードのレイヤー名', () => {
+  const NAMES = {
+    ja: ['クリスタ', 'CapCut', 'Mac ふだん', 'Windows'],
+    en: ['Clip Studio', 'CapCut', 'Mac everyday', 'Windows'],
+    'zh-Hant': ['CLIP STUDIO', 'CapCut', 'Mac 日常', 'Windows'],
+  } as const
+  const LS = ['ja', 'en', 'zh-Hant'] as const
+  const names = () => session.get().extra.layer_names
+  // extra は保存されるので、毎回まっさらな入れものから始める
+  beforeEach(async () => { await session.disconnect(); setStorage(new MemoryKV()) })
+  afterEach(async () => { await session.disconnect(); setLang('ja') })
+
+  it('日本語の名前は、はじめの名前と同じ', () => { expect(MOCK_EXTRA.layer_names).toEqual([...NAMES.ja]) })
+  for (const l of LS) it(`${l} で始めると、${l} の名前`, async () => {
+    setLang(l)
+    await session.startDemo()
+    expect(names()).toEqual(NAMES[l])
+  })
+  it('見学のとちゅうで切りかえても、始めなおしても変わる', async () => {
+    setLang('ja')
+    await session.startDemo()
+    for (const l of [...LS, ...LS]) { setLang(l); expect(names()).toEqual(NAMES[l]) }
+    session.setLayerName(1, 'CapCut')  // 中文の名前のまま保存される
+    await session.disconnect()
+    setLang('en')
+    await session.startDemo()
+    expect(names()).toEqual(NAMES.en)
+  })
+  it('自分で付けた名前は、変わらない', async () => {
+    setLang('ja')
+    await session.startDemo()
+    session.setLayerName(0, 'お絵かき')
+    session.setLayerName(1, 'クリスタ')
+    setLang('en')
+    expect(names()).toEqual(['お絵かき', 'クリスタ', 'Mac everyday', 'Windows'])
+  })
+  it('ほかのキーボードのファイルを読みこんだら、名前は変わらない', async () => {
+    setLang('ja')
+    await session.startDemo()
+    const { state } = await readKeyboard(new Transport(new MockKeyboard()))
+    session.loadVilText(exportVil({ ...state, uid: '1234567890' }, { layer_names: ['クリスタ', '', 'Mac ふだん'] }), true)
+    setLang('en')
+    expect(names()).toEqual(['クリスタ', '', 'Mac ふだん'])
+  })
+  it('本物のキーボードの名前には、さわらない', async () => {
+    setLang('ja')
+    const kv = new MemoryKV()
+    setStorage(kv)
+    const port = new MockKeyboard()
+    const { state } = await readKeyboard(new Transport(new MockKeyboard()))
+    await saveExtra(kv, state.uid, { layer_names: [...NAMES.ja] })
+    await (session as unknown as { begin(t: Transport, s: string, n: string): Promise<void> }).begin(new Transport(port), 'device', 'KB16')
+    expect(session.get().source).toBe('device')
+    for (const l of LS) { setLang(l); expect(names()).toEqual(NAMES.ja) }
   })
 })

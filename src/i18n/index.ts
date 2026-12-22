@@ -57,6 +57,11 @@ export function has(key: string, lang: Lang = current): boolean {
   return lookup(DICTS[lang], key) !== undefined || lookup(DICTS.ja, key) !== undefined
 }
 
+/** ことばが変わったときに呼んでもらう（画面の外で使う） */
+export function onLangChange(f: () => void) {
+  listeners.add(f)
+}
+
 /** 画面をことばの切りかえに合わせる */
 export function useLang(): Lang {
   return useSyncExternalStore(
