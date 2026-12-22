@@ -63,9 +63,9 @@
   "first": {
     "title": "Connected!",
     "body": "You can start with the settings already on your keyboard.",
-    "start": "Start now",
+    "start": "Start with these settings",
     "startDesc": "New here? Choose this. You don't need a file.",
-    "load": "Load a settings file",
+    "load": "Load a previous settings file",
     "loadDesc": "For people with a .vil file saved from Vary Gear or Vial.",
     "note": "You can also load a file later. Files are read only on this computer and never sent anywhere."
   },
@@ -219,11 +219,11 @@
     "howto": "Hold down the lit keys together.",
     "notNeeded": "Normal key assignments don't need unlocking.",
     "open": "Unlock",
-    "steps": "Press the button, then hold down the lit keys together until the bar is full (about 6 seconds).",
-    "hold": "Keep holding (about {{n}} s left)",
+    "steps": "Click Unlock, then hold down the lit keys together until the bar is full (about 6 seconds).",
+    "hold": "Keep holding — about {{n}} seconds left",
     "progress": "Unlock progress",
-    "cancelNote": "The keyboard can't type until it's unlocked. To stop partway, unplug the USB cable and plug it back in.",
-    "busy": "You can't save to the device while unlocking.",
+    "cancelNote": "The keyboard can't type until it's unlocked. To stop before it finishes, unplug the USB cable and plug it back in.",
+    "busy": "Saving to the device isn't available while unlocking.",
     "replug": "The keyboard stopped partway through unlocking. Unplug the USB cable, plug it back in, and connect again.",
     "beforeNote": "Once you start, the keyboard can't type until it's unlocked."
   },
