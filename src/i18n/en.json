@@ -42,7 +42,8 @@
     "connected": "Connected",
     "demoBadge": "Exploring",
     "disconnect": "Disconnect",
-    "openOther": "Close other apps (such as Vial), then try again."
+    "openOther": "Close other apps (such as Vial), then try again.",
+    "demoName": "DollyHEX Pad (demo)"
   },
   "steps": {
     "connect": "Connect",
@@ -220,7 +221,7 @@
     "notNeeded": "Normal key assignments don't need unlocking.",
     "open": "Unlock",
     "steps": "Click Unlock, then hold down the lit keys together until the bar is full (about 6 seconds).",
-    "hold": "Keep holding — about {{n}} seconds left",
+    "hold": "Keep holding — about {{n}} sec left",
     "progress": "Unlock progress",
     "cancelNote": "The keyboard can't type until it's unlocked. To stop before it finishes, unplug the USB cable and plug it back in.",
     "busy": "Saving to the device isn't available while unlocking.",

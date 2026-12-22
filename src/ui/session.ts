@@ -5,7 +5,8 @@
 import { useSyncExternalStore } from 'react'
 import { Transport, TimeoutError, DisconnectedError } from '../transport/transport'
 import { WebHidPort, hasWebHid, requestDevice } from '../transport/webhid'
-import { MockKeyboard, MOCK_EXTRA, type MockOptions } from '../transport/mock/mock-device'
+import { MockKeyboard, MOCK_EXTRA, MOCK_PRODUCT_NAME, type MockOptions } from '../transport/mock/mock-device'
+import { t } from '../i18n'
 import { readKeyboard, NotVialError } from '../core/device'
 import { cloneState, diffKeys, getSlot, setSlot, slotId, type KeyboardState, type KeySlot, type SlotChange } from '../core/keymap'
 import { applyVilKeys, codecFor, exportVil, parseVil, vilHasMacroContent, VilError, type VaryGearExtra } from '../core/vil'
@@ -140,6 +141,12 @@ class Session {
   }
 
   // ---------- つなぐ ----------
+
+  /** 画面とファイル名に出すキーボードの名前。見学用の子だけ、いまのことばの名前にする */
+  shownName(): string {
+    const { source, deviceName } = this.s
+    return source === 'mock' && deviceName === MOCK_PRODUCT_NAME ? t('connect.demoName') : deviceName
+  }
 
   async connect() {
     if (!hasWebHid()) {
@@ -522,7 +529,7 @@ class Session {
   }
 
   downloadBackup(b: Backup) {
-    downloadText(`${safeFileName(this.s.deviceName)}_backup_${b.at.slice(0, 16).replace(/[:T]/g, '')}.vil`, b.vil)
+    downloadText(`${safeFileName(this.shownName())}_backup_${b.at.slice(0, 16).replace(/[:T]/g, '')}.vil`, b.vil)
   }
 
   /** バックアップを読みこんで下書きへ（デバイスに入れるのは「デバイスに保存」で） */
@@ -533,9 +540,9 @@ class Session {
   // ---------- ファイル ----------
 
   exportVilFile(): string | null {
-    const { work, extra, deviceName } = this.s
+    const { work, extra } = this.s
     if (!work) return null
-    const name = `${safeFileName(extra.nickname || deviceName || work.def.name)}_${fileStamp()}.vil`
+    const name = `${safeFileName(extra.nickname || this.shownName() || work.def.name)}_${fileStamp()}.vil`
     downloadText(name, exportVil(work, extra))
     this.toast('save.savedFile', 'ok', { file: name })
     return name

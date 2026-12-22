@@ -97,7 +97,7 @@ export function DeviceBar({ step }: { step: 1 | 2 | 3 | 4 }) {
     <div className="vg-bar">
       <div className="vg-device-pill">
         <Icon name="Keyboard" />
-        <span className="vg-device-name">{s.deviceName}</span>
+        <span className="vg-device-name">{session.shownName()}</span>
         <span className="vg-device-status">{s.source === 'mock' ? t('connect.demoBadge') : t('connect.connected')}</span>
         <button type="button" className="vg-button vg-button--small vg-disconnect" onClick={() => session.disconnect()}>
           {t('connect.disconnect')}
