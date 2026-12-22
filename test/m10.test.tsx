@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
-import { render, cleanup, act } from '@testing-library/react'
+import { render, cleanup, act, fireEvent } from '@testing-library/react'
 import { buildDef } from '../src/core/vial-def'
 import { parseVil, stateFromVil, VIL_MAX_LENGTH, vilHasMacroContent } from '../src/core/vil'
 import { MemoryKV, setStorage } from '../src/core/storage'
@@ -12,6 +12,7 @@ import { session } from '../src/ui/session'
 import { Top } from '../src/ui/screens/Top'
 import { Legal } from '../src/ui/screens/Docs'
 import { MapNormal } from '../src/ui/screens/MapNormal'
+import { searchShortcuts } from '../src/core/keycodes/shortcut'
 import { Toasts, Footer } from '../src/ui/components/Chrome'
 import { setLang } from '../src/i18n'
 
@@ -129,5 +130,24 @@ describe('鍵の案内：押すキーがかならず光る', () => {
     const { container } = render(<MapNormal />)
     expect(container.querySelector('.vg-lock-guide')).toBeNull()
     expect(container.querySelectorAll('.vg-key--lock').length).toBe(0)
+  })
+})
+
+describe('Alt が見つかる', () => {
+  for (const lang of ['ja', 'en', 'zh-Hant'] as const) for (const os of ['mac', 'win'] as const) it(`${lang}・${os}：修飾キーに Alt の字があり、押すと左 Alt が入る`, async () => {
+    setLang(lang)
+    await act(async () => { await session.disconnect(); await session.startDemo() })
+    act(() => { session.go('map'); session.setLayerOs(0, os); session.select({ kind: 'key', layer: 0, row: 0, col: 0 }) })
+    const { container } = render(<MapNormal />)
+    expect(container.querySelector('.vg-mods')!.textContent).toContain('Alt')
+    act(() => { fireEvent.click(container.querySelectorAll('.vg-way--pick .vg-picker-tab')[8]) })
+    const alts = [...container.querySelectorAll('.vg-way--pick .vg-pick')].filter((b) => b.textContent!.includes('Alt'))
+    expect(alts.length).toBe(2)
+    act(() => { fireEvent.click(alts[0]) })
+    expect(session.get().work!.keymap[0][0][0]).toBe(0xe2)
+    await act(async () => { await session.disconnect() })
+  })
+  it('検索でも Alt が出る', () => {
+    for (const q of ['alt', 'Alt', 'option']) expect(JSON.stringify(searchShortcuts(q, 'jis', {})), q).toContain('KC_LALT')
   })
 })
