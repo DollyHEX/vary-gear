@@ -30,10 +30,11 @@ a { color: var(--vg-color-primary-strong); }
 .vg-nav { display: flex; gap: var(--vg-space-4); flex: 1; flex-wrap: wrap; }
 .vg-nav-link { background: none; border: 0; cursor: pointer; color: var(--vg-color-text); padding: var(--vg-space-1) var(--vg-space-2); border-radius: var(--vg-radius-sm); }
 .vg-nav-link:hover { background: var(--vg-color-surface-2); }
-.vg-header-tools { display: flex; align-items: center; gap: var(--vg-space-3); }
+.vg-header-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-space-2) var(--vg-space-3); }
 
 .vg-lang { display: inline-flex; gap: var(--vg-space-1); align-items: center; }
 .vg-lang-button {
+  white-space: nowrap; flex: none;
   border: 1px solid var(--vg-color-border); background: var(--vg-color-surface); cursor: pointer;
   padding: 2px var(--vg-space-3); border-radius: var(--vg-radius-pill); font-size: var(--vg-font-size-sm);
 }
@@ -43,6 +44,14 @@ a { color: var(--vg-color-primary-strong); }
   border-radius: var(--vg-radius-pill); border: 1px solid var(--vg-color-border); background: var(--vg-color-surface); cursor: pointer; color: var(--vg-color-text);
 }
 .vg-icon { width: 20px; height: 20px; display: inline-block; vertical-align: middle; }
+
+/* 細いスマホ：ロゴ・案内・道具を1段ずつにして、ことばを途中で折らない */
+@media (max-width: 480px) {
+  .vg-header { gap: var(--vg-space-2); padding: var(--vg-space-3) var(--vg-space-4); }
+  .vg-nav { flex: 1 0 100%; gap: var(--vg-space-1) var(--vg-space-2); }
+  .vg-nav-link { white-space: nowrap; }
+  .vg-header .vg-lang-button { padding: 2px var(--vg-space-2); }
+}
 
 .vg-footer {
   display: flex; flex-wrap: wrap; gap: var(--vg-space-4); justify-content: center; align-items: center;
