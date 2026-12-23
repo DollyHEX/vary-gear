@@ -178,3 +178,19 @@ it('ツマミの「↺」「↻」は、角のまるみで欠けない上のま�
     expect(rule).toContain('left: 0; right: 0; text-align: center')
   }
 })
+
+it('キーの字は、ひらがなのあとにカタカナ・漢字が来る所で折れるようにする（字は変えない）', async () => {
+  const { memoParts } = await import('../src/ui/screens/Sheet')
+  expect(memoParts('上へスクロール')).toEqual(['上へ', 'スクロール'])
+  expect(memoParts('アプリを終わる')).toEqual(['アプリを', '終わる'])
+  expect(memoParts('音を小さく')).toEqual(['音を', '小さく'])
+  // 「お」「ご」のあとでは分けない
+  expect(memoParts('お知らせ')).toEqual(['お知らせ'])
+  expect(memoParts('ご飯')).toEqual(['ご飯'])
+  // ひらがなだけ・英語・中文・記号は分けない
+  for (const x of ['もどす', 'Scroll up', '向上捲動', 'Ctrl＋Shift＋Z', '']) expect(memoParts(x)).toEqual([x])
+  expect(memoParts('音をお知らせ')).toEqual(['音をお知らせ'])
+  expect(memoParts('（お知らせ）')).toEqual(['（お知らせ）'])
+  // つなぐと元の字にもどる
+  for (const x of ['再生・一時停止', '新しいタブを開く', 'レイヤーへ切りかえ']) expect(memoParts(x).join('')).toBe(x)
+})

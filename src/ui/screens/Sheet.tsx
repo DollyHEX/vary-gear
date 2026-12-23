@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // チートシート：レイヤーごとに1枚。メモ（大きく）＋やさしい名前（小さく）＋アイコン。
 // 印刷は window.print()（A4 よこ・1レイヤー1枚・ボタンなし）。マクロは「マクロ①」とメモだけ。
-import { useMemo, useRef, useState, type CSSProperties } from 'react'
+import { Fragment, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { t, useLang } from '../../i18n'
 import { session, useSession, type SessionState } from '../session'
 import { DeviceBar } from '../components/Chrome'
@@ -18,6 +18,33 @@ import { fileStamp, safeFileName } from '../../core/checkpoint'
 import { sameUid } from '../../core/uid'
 
 export const MEMO_FORMAT = 'vary-gear-memo'
+
+/** キーの字を折ってよい場所で分ける：ひらがなのあとに、カタカナか漢字が来る所（「上へ｜スクロール」「アプリを｜終わる」）。
+ *  ブラウザのことばの切れ目さがしが外れたときに、1文字だけ次の行に落ちるのをふせぐ。
+ *  「お」「ご」のあと（お知らせ・ご飯）では分けない。字そのものは変えない */
+const HIRA = /[ぁ-ゖ]/
+const KATA_KANJI = /[ァ-ヺ一-龠々]/
+export function memoParts(text: string): string[] {
+  const parts: string[] = []
+  let from = 0
+  for (let i = 1; i < text.length; i++) {
+    const prev = text[i - 1]
+    if (!HIRA.test(prev) || !KATA_KANJI.test(text[i])) continue
+    // 「お」「ご」のあと（お知らせ・ご飯）では分けない。ていねいの頭の字を、次の字とはなさないため
+    if (prev === 'お' || prev === 'ご') continue
+    parts.push(text.slice(from, i))
+    from = i
+  }
+  parts.push(text.slice(from))
+  return parts
+}
+
+/** 分けた所に、折ってよい印（wbr）をはさむ。読み上げ・コピーの字は変わらない */
+function Memo({ text }: { text: string }): ReactNode {
+  const parts = memoParts(text)
+  if (parts.length < 2) return text
+  return parts.map((p, i) => <Fragment key={i}>{i > 0 && <wbr />}{p}</Fragment>)
+}
 
 function ctxFor(s: SessionState, layer: number): FaceCtx {
   const os: Os = s.extra.layer_os?.[layer] === 'win' ? 'win' : 'mac'
@@ -90,7 +117,7 @@ function SheetBoard({ s, layer, selected, onPick }: { s: SessionState; layer: nu
               <>
                 <div className="vg-sheet-key-tap">
                   <span className="vg-sheet-key-sub">{icon && isIconName(icon) ? <Icon name={icon} className="vg-sheet-key-icon vg-sheet-key-icon--small" /> : null}{t('map.tap')}</span>
-                  <span className="vg-sheet-key-memo">{k.memo || k.tapText}</span>
+                  <span className="vg-sheet-key-memo"><Memo text={k.memo || k.tapText || ''} /></span>
                 </div>
                 <div className="vg-sheet-key-hold">
                   <span className="vg-sheet-key-sub">{iconH && isIconName(iconH) ? <Icon name={iconH} className="vg-sheet-key-icon vg-sheet-key-icon--small" /> : <Icon name="Lock" className="vg-sheet-key-icon vg-sheet-key-icon--small" />}{t('map.hold')}</span>
@@ -100,7 +127,7 @@ function SheetBoard({ s, layer, selected, onPick }: { s: SessionState; layer: nu
             ) : (
               <>
                 {icon && isIconName(icon) && <Icon name={icon} className="vg-sheet-key-icon" />}
-                {k.memo && <span className="vg-sheet-key-memo">{k.memo}</span>}
+                {k.memo && <span className="vg-sheet-key-memo"><Memo text={k.memo} /></span>}
                 {k.sub && <span className="vg-sheet-key-sub">{k.sub}</span>}
               </>
             )}

@@ -627,6 +627,11 @@ a { color: var(--vg-color-primary-strong); }
   .vg-sheet { height: 189mm; break-inside: avoid; }
 }
 
+/* 広い画面のトップ：字のうしろに、ふちのぼけたうすい幕を1枚。絵の明るい所に字がのっても読めるようにする */
+@media screen and (min-width: 961px) {
+  .vg-top { background: var(--vg-top-veil); box-shadow: 0 0 56px 44px var(--vg-top-veil); border-radius: 48px; }
+}
+
 /* 小さなノートPCでも机と案内の間をあける */
 @media screen and (min-width: 961px) and (max-height: 820px) {
   .vg-main:has(.vg-top) { padding-block: var(--vg-space-4) max(128px,18svh); }

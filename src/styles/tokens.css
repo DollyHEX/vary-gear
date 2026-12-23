@@ -120,6 +120,7 @@
   --vg-night-ink: #452448;
   --vg-veil: rgb(48 23 58 / 38%);
   --vg-glass: rgb(55 29 65 / 84%);
+  --vg-top-veil: rgb(55 29 65 / 46%);
   --vg-header: linear-gradient(108deg,#644571,#785072 55%,#5e416f);
   --vg-paper: linear-gradient(150deg,#fffbf7,#fff3f8 63%,#f5eafa);
   --vg-rose: linear-gradient(#ffedf2,#ffbedb 58%,#f5aace);
@@ -153,6 +154,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --vg-veil: rgb(20 9 39 / 64%);
+  --vg-top-veil: rgb(20 9 39 / 40%);
   --vg-header: linear-gradient(110deg,#291c3d,#432749,#271d3e);
   --vg-paper: linear-gradient(145deg,#3c2b49,#2d203e 68%,#38273f);
   --vg-plate: linear-gradient(140deg,#785375,#493959 65%,#624563);
