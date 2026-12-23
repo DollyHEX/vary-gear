@@ -191,6 +191,12 @@ it('キーの字は、ひらがなのあとにカタカナ・漢字が来る所�
   for (const x of ['もどす', 'Scroll up', '向上捲動', 'Ctrl＋Shift＋Z', '']) expect(memoParts(x)).toEqual([x])
   expect(memoParts('音をお知らせ')).toEqual(['音をお知らせ'])
   expect(memoParts('（お知らせ）')).toEqual(['（お知らせ）'])
+  // 送りがな1字のあとでは分けない（ことばのまん中で折らない）
+  for (const x of ['取り消し', '貼り付け', '切り取り', '巻き戻し', '消しゴム']) expect(memoParts(x)).toEqual([x])
+  expect(memoParts('音を切り替える')).toEqual(['音を', '切り替える'])
+  // のこりが1字だけになる所では分けない
+  expect(memoParts('次の曲')).toEqual(['次の曲'])
+  expect(memoParts('上へスクロール（⇡）')).toEqual(['上へ', 'スクロール（⇡）'])
   // つなぐと元の字にもどる
   for (const x of ['再生・一時停止', '新しいタブを開く', 'レイヤーへ切りかえ']) expect(memoParts(x).join('')).toBe(x)
 })

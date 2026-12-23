@@ -630,6 +630,8 @@ a { color: var(--vg-color-primary-strong); }
 /* 広い画面のトップ：字のうしろに、ふちのぼけたうすい幕を1枚。絵の明るい所に字がのっても読めるようにする */
 @media screen and (min-width: 961px) {
   .vg-top { background: var(--vg-top-veil); box-shadow: 0 0 56px 44px var(--vg-top-veil); border-radius: 48px; }
+  /* 幕のぼけたふちが、背のひくい画面でヘッダーの上にかぶらないように、main の中で切る */
+  .vg-main:has(.vg-top) { overflow: clip; }
 }
 
 /* 小さなノートPCでも机と案内の間をあける */

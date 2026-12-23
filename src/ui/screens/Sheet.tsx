@@ -20,18 +20,21 @@ import { sameUid } from '../../core/uid'
 export const MEMO_FORMAT = 'vary-gear-memo'
 
 /** キーの字を折ってよい場所で分ける：ひらがなのあとに、カタカナか漢字が来る所（「上へ｜スクロール」「アプリを｜終わる」）。
- *  ブラウザのことばの切れ目さがしが外れたときに、1文字だけ次の行に落ちるのをふせぐ。
- *  「お」「ご」のあと（お知らせ・ご飯）では分けない。字そのものは変えない */
+ *  ブラウザのことばの切れ目さがしが外れたときに、1文字だけ次の行に落ちるのをふせぐ。字そのものは変えない。
+ *  分けるのは、前のひらがなが助詞（を・に・へ…）か、ひらがなが2つ続いたあとだけ。
+ *  「取り消し」「貼り付け」「消しゴム」のような、送りがな1字のあとでは分けない。
+ *  「お」「ご」のあと（お知らせ・ご飯）と、のこりが1字だけになる所（次の曲）でも分けない */
 const HIRA = /[ぁ-ゖ]/
 const KATA_KANJI = /[ァ-ヺ一-龠々]/
+const PARTICLE = 'をにへがはのでとも'
 export function memoParts(text: string): string[] {
   const parts: string[] = []
   let from = 0
-  for (let i = 1; i < text.length; i++) {
+  for (let i = 1; i < text.length - 1; i++) {
     const prev = text[i - 1]
     if (!HIRA.test(prev) || !KATA_KANJI.test(text[i])) continue
-    // 「お」「ご」のあと（お知らせ・ご飯）では分けない。ていねいの頭の字を、次の字とはなさないため
     if (prev === 'お' || prev === 'ご') continue
+    if (!PARTICLE.includes(prev) && !(i >= 2 && HIRA.test(text[i - 2]))) continue
     parts.push(text.slice(from, i))
     from = i
   }
@@ -128,7 +131,7 @@ function SheetBoard({ s, layer, selected, onPick }: { s: SessionState; layer: nu
               <>
                 {icon && isIconName(icon) && <Icon name={icon} className="vg-sheet-key-icon" />}
                 {k.memo && <span className="vg-sheet-key-memo"><Memo text={k.memo} /></span>}
-                {k.sub && <span className="vg-sheet-key-sub">{k.sub}</span>}
+                {k.sub && <span className="vg-sheet-key-sub"><Memo text={k.sub} /></span>}
               </>
             )}
           </div>
