@@ -5,22 +5,22 @@
 :root {
   /* 色の芯：リラキューパープル */
   --vg-color-primary: #ae96d4;
-  --vg-color-primary-strong: #7e62ad;
+  --vg-color-primary-strong: #70458c;
   --vg-color-primary-soft: #ece4f7;
   --vg-color-accent: #f3b6cf;
   --vg-color-accent-soft: #fbe7ef;
   --vg-color-gold: #c8a96a;
 
   --vg-color-bg: #f8f5fc;
-  --vg-color-surface: #ffffff;
+  --vg-color-surface: #fffafd;
   --vg-color-surface-2: #f3eef9;
-  --vg-color-border: #ddd2ec;
-  --vg-color-text: #2f2540;
-  --vg-color-text-soft: #6b5f80;
+  --vg-color-border: #d9bdda;
+  --vg-color-text: #452c4e;
+  --vg-color-text-soft: #604862;
   --vg-color-on-primary: #ffffff;
 
-  --vg-color-ok: #2f8a5b;
-  --vg-color-warn: #a86a00;
+  --vg-color-ok: #226747;
+  --vg-color-warn: #804c04;
   --vg-color-error: #b3334d;
   --vg-color-ok-soft: #e3f4ea;
   --vg-color-warn-soft: #fdf0d8;
@@ -28,8 +28,8 @@
 
   --vg-color-key: #ffffff;
   --vg-color-key-edge: #d7cbe8;
-  --vg-color-key-text: #2f2540;
-  --vg-color-key-selected: #ae96d4;
+  --vg-color-key-text: #452c4e;
+  --vg-color-key-selected: #982960;
   --vg-color-key-pressed: #f3b6cf;
   --vg-color-key-changed: #fff4d6;
   --vg-color-key-warn: #fbe3e8;
@@ -69,15 +69,15 @@
 
   /* 印刷（チートシート） */
   --vg-sheet-text: #1f1a29;
-  --vg-sheet-border: #b9a9d3;
+  --vg-sheet-border: #ad85bb;
   --vg-sheet-key-bg: #ffffff;
-  --vg-sheet-head: #7e62ad;
+  --vg-sheet-head: #70458c;
   --vg-sheet-sub: #5d5370;
   --vg-sheet-hold-bg: #fbe3ef;
-  --vg-sheet-badge-bg: #ae96d4;
+  --vg-sheet-badge-bg: #805291;
   --vg-sheet-badge-text: #ffffff;
   --vg-sheet-head-bg: #f1eafb;
-  --vg-sheet-faint: #8a7fa0;
+  --vg-sheet-faint: #6a5376;
   --vg-backdrop: rgba(20, 10, 40, 0.45);
 }
 
@@ -110,4 +110,60 @@
   --vg-color-key-text: #f1ebfa;
   --vg-color-key-changed: #4b4020;
   --vg-color-key-warn: #4a2430;
+}
+
+/* 月あかりの部屋。紙とキーの色は画面の明るさに合わせて切り替える */
+:root {
+  --vg-moon: #fff6e4;
+  --vg-gilt: #ffd49b;
+  --vg-twilight: #502f51;
+  --vg-night-ink: #452448;
+  --vg-veil: rgb(48 23 58 / 38%);
+  --vg-glass: rgb(55 29 65 / 84%);
+  --vg-header: linear-gradient(108deg,#644571,#785072 55%,#5e416f);
+  --vg-paper: linear-gradient(150deg,#fffbf7,#fff3f8 63%,#f5eafa);
+  --vg-rose: linear-gradient(#ffedf2,#ffbedb 58%,#f5aace);
+  --vg-velvet: linear-gradient(#875081,#623b80);
+  --vg-plate: linear-gradient(145deg,#f7cddc,#d2add1 65%,#f4c9d8);
+  --vg-rim: #c18b77;
+  --vg-bevel: #b882a5;
+  --vg-cap-light: #fff;
+  --vg-cap-shade: #edd8e9;
+  --vg-color-key-edge: #ae789f;
+  --vg-engraving: #735077;
+  --vg-shadow-paper: inset 0 0 0 4px var(--vg-color-surface), inset 0 0 0 5px var(--vg-color-border), 0 8px 24px #2b133742;
+  --vg-shadow-key: inset 0 2px 0 var(--vg-cap-light), inset 0 -3px 2px var(--vg-cap-shade), 0 2px 0 var(--vg-bevel), 0 3px 4px #50213b45;
+  --vg-shadow-plate: inset 0 2px 4px var(--vg-cap-light), inset 0 -5px 0 var(--vg-bevel), 0 5px 14px #2b133732;
+  --vg-shadow-light: 0 2px 6px #361334,0 0 16px #ffbcc8a8;
+  --vg-shadow-start: inset 0 0 0 2px #fff8e5, inset 0 -5px 8px #e58cb1, 0 0 0 3px #eaad8166, 0 0 24px #fcabbd9c;
+  --vg-sheet-number: 40px;
+  --vg-shadow-text: 0 1px 4px var(--vg-twilight);
+  --vg-script: "Snell Roundhand","Segoe Script","Apple Chancery",Georgia,serif;
+  --vg-book: Georgia,"Hiragino Mincho ProN","Yu Mincho","Songti TC",serif;
+  --vg-display: clamp(56px,min(9vw,12vh),116px);
+  --vg-display-compact: clamp(56px,9.5vh,78px);
+  --vg-title: clamp(20px,2.2vw,30px);
+  --vg-call: clamp(19px,2vw,26px);
+  --vg-inset: clamp(12px,2vw,24px);
+  --vg-gutter: clamp(12px,4vw,72px);
+  --vg-bunny: clamp(120px,16vw,280px);
+  --vg-key-note: 9px;
+  --vg-key-detail: 10px;
+  --vg-key-caption: 11px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --vg-veil: rgb(20 9 39 / 64%);
+  --vg-header: linear-gradient(110deg,#291c3d,#432749,#271d3e);
+  --vg-paper: linear-gradient(145deg,#3c2b49,#2d203e 68%,#38273f);
+  --vg-plate: linear-gradient(140deg,#785375,#493959 65%,#624563);
+  --vg-rim: #bf927c;
+  --vg-bevel: #20152e;
+  --vg-cap-light: #715e88;
+  --vg-cap-shade: #291c39;
+  --vg-color-key-edge: #947ca1;
+  --vg-color-key-selected: #ffd391;
+  --vg-color-key-pressed: #79375f;
+  --vg-engraving: #f1d9ec;
+  --vg-velvet: linear-gradient(#eddafb,#c8abe7);
 }

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 84">
+ <defs>
+  <linearGradient id="p" x2=".2" y2="1"><stop stop-color="#fff6f7"/><stop offset="1" stop-color="#ed9fc6"/></linearGradient>
+  <linearGradient id="g"><stop stop-color="#d68f6e"/><stop offset=".4" stop-color="#ffe7bc"/><stop offset="1" stop-color="#b76057"/></linearGradient>
+  <g id="k"><rect y="2" width="15" height="12" rx="3" fill="#cd8aa9"/><rect width="15" height="11" rx="3" fill="url(#p)"/></g>
+  <g id="r"><use href="#k"/><use href="#k" x="18"/><use href="#k" x="36"/><use href="#k" x="54"/><use href="#k" x="72"/></g>
+ </defs>
+ <g stroke="#91517e" stroke-linejoin="round">
+  <path fill="#df95bb" d="M22 57v9q0 7 8 7h84q8 0 8-7V54Z"/>
+  <path fill="url(#p)" d="M32 17q1-5 8-5h64q7 0 8 5l10 40q1 8-7 8H29q-8 0-7-8Z"/>
+  <g transform="translate(32 15) scale(.92 1)"><use href="#k"/><use href="#k" x="18"/><use href="#k" x="36"/><use href="#k" x="54"/></g>
+  <use href="#r" x="28" y="31"/><use href="#r" x="28" y="47"/>
+  <path fill="url(#g)" d="M97 13v10a8 4 0 0 0 16 0V13Z"/><ellipse cx="105" cy="13" rx="8" ry="5" fill="#ffdead"/>
+ </g>
+ <path fill="#c48a53" d="m13 26 2 8 6 2-6 2-2 8-2-8-6-2 6-2Zm115-18 2 7 5 2-5 2-2 7-2-7-5-2 5-2Z"/>
+</svg>

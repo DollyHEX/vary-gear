@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// トップ：大きなボタンがひとつだけ。言語ボタンはその左上。
+// トップ：大きなボタンがひとつだけ。言語ボタンはヘッダーにまとめる。
 import { t, useLang } from '../../i18n'
 import { hasWebHid } from '../../transport/webhid'
 import { session, useSession } from '../session'
-import { LangSwitch, Mascot } from '../components/Chrome'
+import { Mascot } from '../components/Chrome'
 
 export function Top() {
   useLang()
@@ -13,10 +13,10 @@ export function Top() {
   const busy = s.busy === 'connecting' || s.busy === 'reading'
   return (
     <section className="vg-top">
+      <div className="vg-wordmark" aria-hidden="true">{t('app.name')}</div>
       <h1 className="vg-top-title">{t('top.title')}</h1>
       <p className="vg-top-lead">{t('top.lead')}</p>
       <div className="vg-top-start">
-        <LangSwitch className="vg-top-lang" />
         <button type="button" className="vg-start-button" onClick={() => session.connect()} disabled={busy || !hid}>
           {busy ? t(s.busy === 'reading' ? 'connect.reading' : 'connect.choosing') : t('top.start')}
         </button>
