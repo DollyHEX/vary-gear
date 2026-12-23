@@ -61,7 +61,7 @@ npm run preview    # 本番と同じ安全の札（CSP など）でビルドを�
 jsdom 27.4.0（MIT）・@testing-library/react 16.3.1（MIT）・@types/node 25.0.3・@types/react 19.2.7・@types/react-dom 19.2.3（MIT）。
 版はすべて固定し、`package-lock.json` もいっしょに入れています。
 
-ビルドの大きさ（1.0.0）：JavaScript 約 496 KB（gzip 約 164 KB）・CSS 約 26 KB。
+ビルドの大きさ（1.0.0）：JavaScript 約 503 KB（gzip 約 167 KB）・CSS 約 49 KB・画像 約 233 KB。
 
 ## 見た目を変えるとき
 
