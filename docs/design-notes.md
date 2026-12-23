@@ -49,6 +49,14 @@
 | `.vg-path-icon`・`.vg-path-card-title`・`.vg-path-card-desc` | カードの絵・題・説明 |
 | `.vg-ai-note` | 「AIに渡しても…」の注意 |
 
+はじめてつないだときの案内（`FirstPrompt`）
+
+| クラス | なに |
+|---|---|
+| `.vg-first` | 案内の箱（`.vg-dialog` の中） |
+| `.vg-choices`・`.vg-choice` | 2つからえらぶボタン。`--primary` が「このまま始める」（先に、いちばん目立つように） |
+| `.vg-choice-icon`・`.vg-choice-text` | 絵・題と説明 |
+
 ### 3. ことばでマッピング（ラフ「3_ことばでマッピング」）
 
 | クラス | なに |
@@ -71,7 +79,12 @@
 | `.vg-layer-title`・`.vg-os-tag` | レイヤー名と「iPad・Mac」の札 |
 | `.vg-keyboard-wrap`・`.vg-keyboard` | キーボードの絵 |
 | `.vg-key` | キー1個。`--selected`・`--changed`・`--pressed`・`--lock`・`--mismatch`・`--unsure`・`--encoder` |
+| `.vg-key-big--name` | レイヤーに移るキーの、レイヤーの名前（長いので小さめの字。64px のキーにおさまるように） |
+| `.vg-key-big--combo` | 「Ctrl＋Shift＋Z」のような＋つきの字（小さめ。＋のところで折る） |
+| `.vg-key-dir` | ツマミの回す向き「↺」「↻」（上のまん中。角に置くとまるみで欠ける） |
 | `.vg-key-big`・`.vg-key-small`・`.vg-key-addr` | キーの上の大きい字・やさしい名前・番地（A1 など） |
+| `.vg-lock-guide`・`.vg-lock-now`・`.vg-lock-start` | 鍵の案内の箱・いまの説明・「鍵を開ける」 |
+| `.vg-lock-bar`・`.vg-lock-bar-fill` | 鍵のあきぐあいのバー（幅はプログラムが変える） |
 | `.vg-editor`・`.vg-way`・`.vg-mod-toggle`・`.vg-pick` | えらんだキーの係（3つの入れかた） |
 | `.vg-save-device` | 「デバイスに保存 ♡」（いちばん目立つボタン） |
 | `.vg-save-file`・`.vg-load-button` | ファイルに保存・読みこむ（見つけやすく） |
@@ -82,19 +95,34 @@
 | クラス | なに |
 |---|---|
 | `.vg-sheet` | 1レイヤー1枚（印刷で A4 よこ1ページ） |
+| `.vg-sheet-scroll` | 幅 959px までの画面で、キーを横にすべらせる箱（印刷と広い画面では、ないのと同じ） |
 | `.vg-sheet-header`・`.vg-sheet-title`・`.vg-sheet-meta` | 上の帯（Keyboard・Layer）と日付 |
 | `.vg-sheet-key` | キー1個。`--lt`（ななめに分ける）・`--layer`・`--encoder` |
+| `.vg-sheet-key-dir` | ツマミの回す向き「↺」「↻」（上のまん中） |
 | `.vg-sheet-key-icon`・`.vg-sheet-key-memo`・`.vg-sheet-key-sub` | アイコン・メモ（大きく）・中身（小さく） |
 | `.vg-sheet-key-tap`・`.vg-sheet-key-hold` | LT のふたつの顔 |
 | `.vg-sheet-key-badge` | レイヤーキーの「L1」バッジ |
 | `.vg-sheet-layer-tab` | 右の「レイヤー 0」の札 |
 | `.vg-sheet-words` | ことば表 |
 | `.vg-sheet-footer` | 下の小さな「Vary Gear」 |
+| `.vg-print-hint` | 印刷ボタンの下のひとこと（印刷には出ない） |
 | `.vg-sheet-mascot` | ねむるうさぎさんの空き箱 |
 
 ### まわり
 
-`.vg-header`・`.vg-logo`・`.vg-nav`・`.vg-lang`・`.vg-theme-toggle`・`.vg-github`・`.vg-footer`・`.vg-doc`（ガイド・規約）・`.vg-draft-banner`・`.vg-dialog`・`.vg-sparkle`（きらきら用の空き）
+`.vg-header`・`.vg-logo`・`.vg-nav`・`.vg-lang`・`.vg-theme-toggle`・`.vg-github`・`.vg-footer`・`.vg-doc`（ガイド・規約）・`.vg-draft-banner`・`.vg-dialog`・`.vg-sparkle`（つながったときのきらきら）・`.vg-wordmark`（トップの飾り文字）
+
+### 画像と文字の札
+
+| ファイル・札 | 使っている所 |
+|---|---|
+| `public/study.webp` | 画面の背景（月夜の部屋） |
+| `public/bunny.webp` | `.vg-mascot`・`.vg-sheet-mascot`（ねむるうさぎ） |
+| `public/ribbon.svg` | トップの飾り文字の上・道のカード・チートシートの上のリボン |
+| `public/pad.svg`・`public/words.svg` | 道のカードの絵（`pad.svg` は、キーをえらぶ前の案内にも） |
+| `--vg-script`・`--vg-book` | 飾りの字（筆記体・明朝）。端末に入っている字を使うので、端末によって形が変わる |
+
+画像はどれも同梱。外のサイトからは読まない。
 
 ## 印刷
 
@@ -102,4 +130,4 @@
 
 ## ブランチ
 
-- 見た目の作業は `design` ブランチで。`main` と合わせるのは、決めた日にまとめて
+- 見た目の作業は `design-2` ブランチで（公開版の `main` から分けたもの）。`main` と合わせるのは、決めた日にまとめて

@@ -46,6 +46,7 @@ npm run preview    # 本番と同じ安全の札（CSP など）でビルドを�
 - 同梱している部品のライセンス：`THIRD_PARTY_LICENSES.md`
 - **「Vary Gear」「Dolly HEX」の名前・ロゴ・イラストは、プログラムのライセンスには入りません。**
   改変したものを配るときは、これらを使わないでください
+- `public/` の画像（`study.webp`・`bunny.webp`・`pad.svg`・`words.svg`・`ribbon.svg`）は、このイラストにあたります
 
 ## 使っている部品
 

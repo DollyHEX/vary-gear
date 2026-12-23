@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // 使い方ガイド・利用規約・プライバシーポリシー（ぜんぶ同梱の文。外から読まない）
+import { Mascot } from '../components/Chrome'
 import { useState } from 'react'
 import { t, useLang, type Lang } from '../../i18n'
 import { Markdown } from '../markdown'
@@ -42,6 +43,7 @@ export function Guide() {
         </>
       )}
       <p><button type="button" className="vg-link-button" onClick={() => session.go(session.get().work ? 'paths' : 'top')}>{t('common.back')}</button></p>
+      <Mascot />
     </section>
   )
 }
@@ -54,6 +56,7 @@ export function Legal({ kind }: { kind: 'terms' | 'privacy' }) {
       <p className="vg-draft-banner">{t('legal.draftBanner')}</p>
       <Markdown src={text} />
       <p><button type="button" className="vg-link-button" onClick={() => session.go(session.get().work ? 'paths' : 'top')}>{t('common.back')}</button></p>
+      <Mascot />
     </section>
   )
 }

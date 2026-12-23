@@ -21,6 +21,12 @@ export function App() {
   return (
     <div className="vg-app">
       <Header />
+      {/* 印刷から画面に戻っても、接続時の星をもう一度流さない */}
+      {s.work && (
+        <div className="vg-sparkle" aria-hidden="true" onAnimationEnd={(e) => { e.currentTarget.hidden = true }}>
+          ✦　⋆　✧　✦　⋆
+        </div>
+      )}
       <main className="vg-main">
         {screen === 'top' && <Top />}
         {screen === 'paths' && <Paths />}
