@@ -27,7 +27,7 @@
   --vg-color-error-soft: #fbe3e8;
 
   --vg-color-key: #ffffff;
-  --vg-color-key-edge: #d7cbe8;
+  --vg-color-key-edge: #ae789f;
   --vg-color-key-text: #452c4e;
   --vg-color-key-selected: #982960;
   --vg-color-key-pressed: #f3b6cf;
@@ -106,7 +106,7 @@
   --vg-color-error: #f08ca0;
 
   --vg-color-key: #342a47;
-  --vg-color-key-edge: #4f4168;
+  --vg-color-key-edge: #947ca1;
   --vg-color-key-text: #f1ebfa;
   --vg-color-key-changed: #4b4020;
   --vg-color-key-warn: #4a2430;
@@ -129,7 +129,6 @@
   --vg-bevel: #b882a5;
   --vg-cap-light: #fff;
   --vg-cap-shade: #edd8e9;
-  --vg-color-key-edge: #ae789f;
   --vg-engraving: #735077;
   --vg-shadow-paper: inset 0 0 0 4px var(--vg-color-surface), inset 0 0 0 5px var(--vg-color-border), 0 8px 24px #2b133742;
   --vg-shadow-key: inset 0 2px 0 var(--vg-cap-light), inset 0 -3px 2px var(--vg-cap-shade), 0 2px 0 var(--vg-bevel), 0 3px 4px #50213b45;
@@ -161,7 +160,6 @@
   --vg-bevel: #20152e;
   --vg-cap-light: #715e88;
   --vg-cap-shade: #291c39;
-  --vg-color-key-edge: #947ca1;
   --vg-color-key-selected: #ffd391;
   --vg-color-key-pressed: #79375f;
   --vg-engraving: #f1d9ec;

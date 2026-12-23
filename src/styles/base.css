@@ -84,7 +84,6 @@ a { color: var(--vg-color-primary-strong); }
 .vg-top-title { font-size: var(--vg-font-size-xxl); margin: 0; }
 .vg-top-lead { max-width: 640px; color: var(--vg-color-text-soft); margin: 0; }
 .vg-top-start { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--vg-space-2); margin-top: var(--vg-space-5); }
-.vg-top-lang { align-self: flex-start; }
 .vg-start-button {
   font-size: var(--vg-font-size-xl); padding: var(--vg-space-4) var(--vg-space-7);
   border-radius: var(--vg-radius-pill); border: 0; cursor: pointer; font-weight: 700;
@@ -214,11 +213,12 @@ a { color: var(--vg-color-primary-strong); }
 .vg-key--encoder { border-radius: 50%; padding-top: 8px; }
 .vg-key-big { font-size: var(--vg-font-size-md); font-weight: 700; line-height: 1.1; word-break: break-all; }
 /* レイヤーの名前は長いことがあるので、小さめの字で、ことばの切れめで折る */
-.vg-key-big--name { font-size: var(--vg-key-caption); word-break: normal; overflow-wrap: anywhere; }
+.vg-key-big--name { font-size: var(--vg-key-caption); word-break: keep-all; overflow-wrap: anywhere; }
 /* 「Ctrl＋Shift＋Z」は、＋のところで折る */
 .vg-key-big--combo { font-size: var(--vg-font-size-xs); word-break: normal; overflow-wrap: anywhere; }
 .vg-key-small { overflow-wrap: anywhere; font-size: var(--vg-key-detail); line-height: 1.1; color: var(--vg-color-text-soft); }
-.vg-key-big--name + .vg-key-small { font-size: var(--vg-key-note); }
+/* レイヤーの名前の下の説明：ことばの切れ目で折って、2行におさめる */
+.vg-key-big--name + .vg-key-small { font-size: var(--vg-key-note); word-break: auto-phrase; letter-spacing: -0.03em; margin-inline: -1px; }
 .vg-key--encoder .vg-key-small { font-size: var(--vg-key-note); }
 .vg-key--encoder .vg-key-big--combo { font-size: var(--vg-key-caption); }
 .vg-key--encoder .vg-key-big--name + .vg-key-small { max-width: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -464,7 +464,9 @@ a { color: var(--vg-color-primary-strong); }
   .vg-keyboard-wrap { background: var(--vg-plate); box-shadow: var(--vg-shadow-plate); border: 1px solid var(--vg-gilt); padding: var(--vg-space-5) var(--vg-space-3); }
   .vg-key:not(.vg-key--mismatch,.vg-key--unsure,.vg-key--lock), .vg-editor-cap, .vg-mod-toggle:not([aria-pressed=true]) { box-shadow: var(--vg-shadow-key); }
   .vg-key:not(.vg-key--pressed,.vg-key--changed,.vg-key--lock) { background: linear-gradient(var(--vg-color-key),var(--vg-color-surface-2)); }
-  .vg-key:hover, .vg-key:focus-visible { border-color: var(--vg-color-primary-strong); outline: 2px solid var(--vg-color-primary-strong); }
+  .vg-key:hover, .vg-key:focus-visible { border-color: var(--vg-color-primary-strong); }
+  /* えらんだキーは、ポインタが乗っていても選択の枠のまま */
+  .vg-key:not(.vg-key--selected):hover, .vg-key:not(.vg-key--selected):focus-visible { outline: 2px solid var(--vg-color-primary-strong); }
   .vg-key--selected { z-index: 1; }
   .vg-key--selected:not(.vg-key--pressed,.vg-key--changed,.vg-key--lock) { background: var(--vg-color-accent-soft); }
   .vg-key--pressed:not(.vg-key--lock) { background: var(--vg-color-key-pressed); }
@@ -537,6 +539,8 @@ a { color: var(--vg-color-primary-strong); }
   .vg-sheet-controls { max-width: 1100px; margin-inline: auto; }
   .vg-sheet-controls .vg-tag { font-size: var(--vg-font-size-sm); padding-block: var(--vg-space-1); }
   .vg-sheet-key--selected { outline-color: var(--vg-sheet-head); }
+  /* 紙はいつも白なので、夜の色でもフォーカスの枠が見えるように紙用の色にする */
+  .vg-sheet :focus-visible { outline-color: var(--vg-sheet-head); }
   .vg-sheet-key:hover { border-color: var(--vg-sheet-head); }
   .vg-sheet { box-shadow: var(--vg-shadow-lg); }
   .vg-step, .vg-button { text-wrap: balance; }
@@ -583,7 +587,7 @@ a { color: var(--vg-color-primary-strong); }
   }
 }
 
-/* 白い便箋。飾りは外周に寄せ、キーの領域を広く残す */
+/* 白い便箋。飾りは外周に寄せ、キーの領域を広く残す。この枠と余白は印刷でも効く（上の @media print の border・padding より後ろにあるため） */
 .vg-sheet-pages { counter-reset: sheet; }
 .vg-sheet {
   counter-increment: sheet; color-scheme: light;
@@ -599,8 +603,8 @@ a { color: var(--vg-color-primary-strong); }
 .vg-sheet-title-part { min-width: 0; overflow-wrap: anywhere; }
 .vg-sheet-head-icon { flex: none; }
 .vg-sheet-meta { color: var(--vg-sheet-sub); }
-.vg-sheet-layer-tab { border-radius: var(--vg-radius-md) 0 0 var(--vg-radius-md); margin-right: calc(-1 * var(--vg-space-4)); padding-right: var(--vg-space-5); }
-.vg-sheet-words { line-height: 1.4; }
+/* のばし棒や小さいかなが、行のあたまに来ないようにする */
+.vg-sheet-words { line-height: 1.4; line-break: strict; }
 .vg-sheet-words h4 { border-bottom: 1px solid var(--vg-sheet-border); padding-bottom: var(--vg-space-1); }
 .vg-sheet-words dt { color: var(--vg-sheet-head); }
 .vg-sheet-words dd { margin-bottom: var(--vg-space-2); }
@@ -611,9 +615,10 @@ a { color: var(--vg-color-primary-strong); }
 .vg-sheet-key--lt { background: linear-gradient(to top left,var(--vg-sheet-hold-bg) 49.5%,var(--vg-sheet-border) 50%,var(--vg-sheet-key-bg) 50.5%); }
 .vg-sheet-key--layer:not(.vg-sheet-key--encoder) { padding-top: var(--vg-space-4); }
 .vg-sheet-key-memo, .vg-sheet-key-sub { max-width: 100%; overflow-wrap: anywhere; }
+/* キーの字は、ことばの切れ目で折って行の長さをそろえる（1文字だけ次の行に落ちないように） */
+.vg-sheet-key-memo, .vg-sheet-key-sub { word-break: auto-phrase; line-break: strict; text-wrap: balance; }
 @media screen and (max-width: 959px) {
   .vg-sheet-side { padding-bottom: var(--vg-space-6); }
-  .vg-sheet-layer-tab { margin-right: 0; border-radius: var(--vg-radius-md); }
   .vg-sheet-mascot { width: 68px; height: 34px; bottom: var(--vg-space-6); }
 }
 @media print {

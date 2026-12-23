@@ -110,7 +110,19 @@
 
 ### まわり
 
-`.vg-header`・`.vg-logo`・`.vg-nav`・`.vg-lang`・`.vg-theme-toggle`・`.vg-github`・`.vg-footer`・`.vg-doc`（ガイド・規約）・`.vg-draft-banner`・`.vg-dialog`・`.vg-sparkle`（きらきら用の空き）
+`.vg-header`・`.vg-logo`・`.vg-nav`・`.vg-lang`・`.vg-theme-toggle`・`.vg-github`・`.vg-footer`・`.vg-doc`（ガイド・規約）・`.vg-draft-banner`・`.vg-dialog`・`.vg-sparkle`（つながったときのきらきら）・`.vg-wordmark`（トップの飾り文字）
+
+### 画像と文字の札
+
+| ファイル・札 | 使っている所 |
+|---|---|
+| `public/study.webp` | 画面の背景（月夜の部屋） |
+| `public/bunny.webp` | `.vg-mascot`・`.vg-sheet-mascot`（ねむるうさぎ） |
+| `public/ribbon.svg` | トップの飾り文字の上・道のカード・チートシートの上のリボン |
+| `public/pad.svg`・`public/words.svg` | 道のカードの絵（`pad.svg` は、キーをえらぶ前の案内にも） |
+| `--vg-script`・`--vg-book` | 飾りの字（筆記体・明朝）。端末に入っている字を使うので、端末によって形が変わる |
+
+画像はどれも同梱。外のサイトからは読まない。
 
 ## 印刷
 

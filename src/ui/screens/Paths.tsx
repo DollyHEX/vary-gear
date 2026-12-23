@@ -73,12 +73,12 @@ export function Paths() {
       <h1 className="vg-page-title">{t('paths.title')}</h1>
       <div className="vg-paths">
         <button type="button" className="vg-path-card vg-path-card--normal" onClick={() => session.go('map')}>
-          <img src="/pad.svg" alt="" className="vg-path-icon" />
+          <img src={`${import.meta.env.BASE_URL}pad.svg`} alt="" className="vg-path-icon" />
           <h2 className="vg-path-card-title">{t('paths.normal')}</h2>
           <p className="vg-path-card-desc">{t('paths.normalDesc')}</p>
         </button>
         <button type="button" className="vg-path-card vg-path-card--words" onClick={() => session.go('words')}>
-          <img src="/words.svg" alt="" className="vg-path-icon" />
+          <img src={`${import.meta.env.BASE_URL}words.svg`} alt="" className="vg-path-icon" />
           <h2 className="vg-path-card-title">{t('paths.words')}</h2>
           <p className="vg-path-card-desc">{t('paths.wordsDesc')}</p>
         </button>
